@@ -102,27 +102,7 @@ app.post("/api/story", async (req, res) => {
 17. Разделяй повествование и реплики персонажей.
 
 ФОРМАТ:
-Возвращай только корректный JSON без Markdown.
-
-Структура:
-{
-  "location": "текущая локация",
-  "day": 1,
-  "hunger": 0,
-  "messages": [
-    {
-      "type": "narration",
-      "name": "Повествование",
-      "text": "Описание происходящего."
-    },
-    {
-      "type": "character",
-      "name": "Марк",
-      "text": "Реплика Марка."
-    }
-  ]
-}
-
+Возвращай только JSON.
 Каждую реплику персонажа оформляй отдельно.
 Повествование оформляй отдельно.
 Не добавляй сообщения от имени героини.
@@ -175,7 +155,32 @@ app.post("/api/story", async (req, res) => {
   }
 
   try {
-    const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+    const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+    const responseSchema = {
+      type: "OBJECT",
+      properties: {
+        location: { type: "STRING" },
+        day: { type: "INTEGER" },
+        hunger: { type: "INTEGER" },
+        messages: {
+          type: "ARRAY",
+          items: {
+            type: "OBJECT",
+            properties: {
+              type: {
+                type: "STRING",
+                enum: ["narration", "character"]
+              },
+              name: { type: "STRING" },
+              text: { type: "STRING" }
+            },
+            required: ["type", "name", "text"]
+          }
+        }
+      },
+      required: ["location", "day", "hunger", "messages"]
+    };
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -190,8 +195,8 @@ app.post("/api/story", async (req, res) => {
           },
           contents,
           generationConfig: {
-            temperature: 0.9,
-            responseMimeType: "application/json"
+            responseMimeType: "application/json",
+            responseSchema
           }
         })
       }
@@ -216,9 +221,18 @@ app.post("/api/story", async (req, res) => {
       throw new Error("Gemini не вернул текстовый ответ.");
     }
 
-    const result = JSON.parse(raw);
+    let result;
 
-    if (!Array.isArray(result.messages)) {
+    try {
+      result = JSON.parse(raw);
+    } catch (parseError) {
+      console.error("Некорректный JSON от Gemini:", raw);
+      throw new Error(
+        "Gemini вернул некорректный JSON. Попробуй отправить сообщение ещё раз."
+      );
+    }
+
+    if (!result || !Array.isArray(result.messages)) {
       throw new Error("ИИ вернул ответ в неверном формате.");
     }
 
@@ -239,3 +253,4 @@ const port = process.env.PORT || 3000;
 app.listen(port, "0.0.0.0", () => {
   console.log(`Edelweiss listening on ${port}`);
 });
+
