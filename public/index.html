@@ -40,7 +40,30 @@ button{font:inherit;cursor:pointer}.menu{width:38px;height:38px;border-radius:11
 <script>
 (()=>{
 
+const photos = {
+  "Михаил": "/images/characters/mikhail.jpg",
+  "Ника": "/images/characters/nika.jpg",
+  "Стэйси": "/images/characters/stacy.jpg",
+  "Алекс": "/images/characters/alex.jpg",
+  "Нейтон": "/images/characters/nate.jpg",
+  "Марк": "/images/characters/mark.jpg",
+  "Эфи": "/images/characters/effie.jpg",
+  "Артур": "/images/characters/arthur.jpg",
+  "Анна": "/images/characters/anna.jpg",
+  "Клара": "/images/characters/clara.jpg",
+  "Элионора": "/images/characters/elionora.jpg",
+  "Натали": "/images/characters/natalie.jpg",
+  "Элина": "/images/characters/elina.jpg",
+  "Теодор": "/images/characters/theodore.jpg",
+  "Мишель": "/images/characters/michelle.jpg"
+};
 
+const backgrounds = {
+  default: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1600&q=85",
+  restaurant: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=85",
+  room: "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1600&q=85",
+  storm: "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=1600&q=85"
+};
 function sendIntro(){askAI('Начни первый день. Мы с Марком только что приехали в горный отель. Покажи спокойное начало и естественное знакомство.')}
 async function askAI(prompt){let b=cur();$('busy').style.display='block';$('send').disabled=true;try{let r=await fetch('/api/story',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hero:b.hero,day:b.day,hunger:b.hunger,location:b.location,messages:(b.messages.length && b.messages[b.messages.length-1].type==='player')?b.messages:[...b.messages,{type:'player',name:b.hero,text:prompt}]})});let data=await r.json();if(!r.ok)throw new Error(data.error||'Ошибка сервера');b.day=Number(data.day)||b.day;b.hunger=Number(data.hunger)||b.hunger;b.location=data.location||b.location;b.bg=/ресторан|столов/i.test(b.location)?'restaurant':/номер|комнат/i.test(b.location)?'room':/метел|снегопад|бур/i.test(b.location)?'storm':'default';(data.messages||[]).forEach(m=>{if(m.text)b.messages.push({type:m.type==='narration'?'narration':'character',name:m.name||'Повествование',text:m.text})});save();render()}catch(e){add({type:'narration',name:'Система',text:e.message})}finally{$('busy').style.display='none';$('send').disabled=false}}
 function send(){let v=$('entry').value.trim();if(!v)return;$('entry').value='';add({type:'player',name:cur().hero,text:v});askAI(v)}
