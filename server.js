@@ -1157,7 +1157,9 @@ app.post("/api/story", async (req, res) => {
 // ======================================================
 // ЗАПУСК СЕРВЕРА
 // ======================================================
-
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(root, "index.html"));
+});
 const port = process.env.PORT || 3000;
 
 app.listen(port, "0.0.0.0", () => {
