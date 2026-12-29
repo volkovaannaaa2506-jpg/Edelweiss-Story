@@ -491,6 +491,15 @@ function buildStateText({
 
   const currentPower = power === "off" ? "off" : "on";
 
+  const currentHunger = Math.max(
+    0,
+    Math.min(100, Number(hunger) || 0)
+  );
+
+  const currentLocation = String(
+    location || "Горный отель · холл"
+  ).slice(0, 150);
+
   const safeMemory = cleanMemory(memory);
   const promptMemory = compactMemory(safeMemory);
 
@@ -499,8 +508,8 @@ function buildStateText({
 Имя героини: ${String(hero || "Героиня").slice(0, 40)}
 Игровой день: ${currentDay} из 15.
 Точное время: ${currentTime}.
-Голод: ${Math.max(0, Math.min(100, Number(hunger) || 0))}/100.
-Локация: ${String(location || "Горный отель · холл").slice(0, 150)}.
+Голод: ${currentHunger}/100.
+Локация: ${currentLocation}.
 Погода: ${currentWeather}.
 Электричество: ${currentPower === "off" ? "отключено" : "есть"}.
 
@@ -515,6 +524,8 @@ ${JSON.stringify(promptMemory)}
     currentTime,
     currentWeather,
     currentPower,
+    currentHunger,
+    currentLocation,
     safeMemory,
     stateText
   };
@@ -527,7 +538,6 @@ ${JSON.stringify(promptMemory)}
 function buildConversation(messages, hero) {
   const contents = [];
 
-  // Используем последние 8 сообщений для ограничения размера запроса.
   for (const m of messages.slice(-8)) {
     const role = m.type === "player" ? "user" : "assistant";
 
@@ -604,17 +614,152 @@ function parseAIJson(raw) {
 }
 
 // ======================================================
+// ОБРАБОТКА ОБЫЧНОГО ТЕКСТА CLOUDFLARE
+// ======================================================
+
+function parseCloudflareResponse(raw, state) {
+  if (!raw || typeof raw !== "string") {
+    throw new Error("Cloudflare не вернул текст.");
+  }
+
+  // Сначала пытаемся разобрать JSON.
+  try {
+    return parseAIJson(raw);
+  } catch {
+    // Если JSON отсутствует, обрабатываем обычный текст.
+  }
+
+  const text = raw
+    .replace(/```(?:json)?/gi, "")
+    .replace(/```/g, "")
+    .trim();
+
+  if (!text) {
+    throw new Error("Cloudflare вернул пустой ответ.");
+  }
+
+  const knownNames = [
+    "Повествование",
+    "Марк",
+    "Алекс",
+    "Артур",
+    "Михаил",
+    "Теодор",
+    "Анна",
+    "Мишель",
+    "Ника",
+    "Стэйси",
+    "Нейтон",
+    "Эфи",
+    "Клара",
+    "Элина",
+    "Элисон",
+    "Натали"
+  ];
+
+  const escapedNames = knownNames.map(name =>
+    name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  );
+
+  const labelPattern = new RegExp(
+    "(^|\\n|\\s)(" +
+    escapedNames.join("|") +
+    ")\\s*:",
+    "gi"
+  );
+
+  const matches = [];
+  let match;
+
+  while ((match = labelPattern.exec(text)) !== null) {
+    matches.push({
+      name: match[2],
+      start: match.index,
+      contentStart: labelPattern.lastIndex
+    });
+  }
+
+  const messages = [];
+
+  if (!matches.length) {
+    messages.push({
+      type: "narration",
+      name: "Повествование",
+      text
+    });
+  } else {
+    const before = text.slice(0, matches[0].start).trim();
+
+    if (before) {
+      messages.push({
+        type: "narration",
+        name: "Повествование",
+        text: before
+      });
+    }
+
+    for (let i = 0; i < matches.length; i++) {
+      const current = matches[i];
+      const next = matches[i + 1];
+
+      const end = next
+        ? next.start
+        : text.length;
+
+      const content = text
+        .slice(current.contentStart, end)
+        .trim();
+
+      if (!content) continue;
+
+      const isNarration =
+        current.name.toLowerCase() === "повествование";
+
+      messages.push({
+        type: isNarration ? "narration" : "character",
+        name: isNarration
+          ? "Повествование"
+          : current.name,
+        text: content
+      });
+    }
+  }
+
+  if (!messages.length) {
+    throw new Error("Не удалось извлечь сцену из ответа Cloudflare.");
+  }
+
+  // Важно: обычный текст не содержит обновлённого состояния.
+  // Поэтому сохраняем все прежние значения и прежнюю память.
+  return {
+    location: state.currentLocation,
+    day: state.currentDay,
+    time: state.currentTime,
+    hunger: state.currentHunger,
+    weather: state.currentWeather,
+    power: state.currentPower,
+    messages,
+    memory: state.safeMemory
+  };
+}
+
+// ======================================================
 // НОРМАЛИЗАЦИЯ ОТВЕТА
 // ======================================================
 
 function normalizeResult(result, state) {
-  if (!/^\d{2}:\d{2}$/.test(result.time || "")) {
-    result.time = state.currentTime;
+  if (!result || typeof result !== "object") {
+    throw new Error("ИИ вернул пустой или некорректный ответ.");
   }
 
-  const [hours, minutes] = result.time.split(":").map(Number);
+  const validTime = value => {
+    if (!/^\d{2}:\d{2}$/.test(value || "")) return false;
 
-  if (hours > 23 || minutes > 59) {
+    const [hours, minutes] = value.split(":").map(Number);
+    return hours <= 23 && minutes <= 59;
+  };
+
+  if (!validTime(result.time)) {
     result.time = state.currentTime;
   }
 
@@ -623,10 +768,10 @@ function normalizeResult(result, state) {
     Math.min(15, Number(result.day) || state.currentDay)
   );
 
-  result.hunger = Math.max(
-    0,
-    Math.min(100, Number(result.hunger) || 0)
-  );
+  result.hunger = result.hunger !== undefined &&
+    Number.isFinite(Number(result.hunger))
+      ? Math.max(0, Math.min(100, Number(result.hunger)))
+      : state.currentHunger;
 
   if (!["snow", "storm", "clear"].includes(result.weather)) {
     result.weather = state.currentWeather;
@@ -636,30 +781,38 @@ function normalizeResult(result, state) {
     result.power = state.currentPower;
   }
 
-  if (typeof result.location !== "string") {
-    result.location = "Горный отель · холл";
+  if (
+    typeof result.location !== "string" ||
+    !result.location.trim()
+  ) {
+    result.location = state.currentLocation;
   }
 
-  // ВАЖНО:
-  // Не фильтруем повествование.
-  // Не удаляем действия персонажей.
-  // Не удаляем жесты, движения и реакции.
-  // Повторы устраняются правилами генерации, а не удалением сцен.
+  result.messages = Array.isArray(result.messages)
+    ? result.messages
+        .filter(message =>
+          message &&
+          typeof message === "object" &&
+          !/элионора/i.test(String(message.name || ""))
+        )
+        .map(message => ({
+          type: message.type === "character"
+            ? "character"
+            : "narration",
+          name: String(message.name || "Повествование"),
+          text: String(message.text || "")
+        }))
+        .filter(message => message.text.trim().length > 0)
+    : [];
 
-  result.messages = result.messages
-    .filter(message => {
-      if (!message || typeof message !== "object") return false;
+  if (!result.messages.length) {
+    throw new Error("ИИ не вернул ни одной игровой реплики.");
+  }
 
-      return !/элионора/i.test(String(message.name || ""));
-    })
-    .map(message => ({
-      type: message.type === "character" ? "character" : "narration",
-      name: String(message.name || "Повествование"),
-      text: String(message.text || "")
-    }))
-    .filter(message => message.text.trim().length > 0);
-
-  result.memory = cleanMemory(result.memory, state.safeMemory);
+  result.memory = cleanMemory(
+    result.memory,
+    state.safeMemory
+  );
 
   return result;
 }
@@ -737,7 +890,7 @@ async function callGemini(contents, stateText) {
 // CLOUDFLARE
 // ======================================================
 
-async function callCloudflare(contents, stateText) {
+async function callCloudflare(contents, state) {
   const token = process.env.CLOUDFLARE_API_TOKEN;
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
 
@@ -770,8 +923,27 @@ async function callCloudflare(contents, stateText) {
           content:
             STORY_RULES +
             "\n\n" +
-            stateText +
-            "\n\nОБЯЗАТЕЛЬНО: верни только корректный JSON. Без Markdown."
+            state.stateText +
+            `
+
+ФОРМАТ ОТВЕТА:
+Сначала постарайся вернуть корректный JSON с полями:
+location, day, time, hunger, weather, power, messages, memory.
+
+Если не получается сформировать JSON, верни обычный текст сцены.
+
+В обычном тексте каждую реплику начинай с отдельной метки:
+ПОВЕСТВОВАНИЕ:
+Марк:
+Алекс:
+Артур:
+Михаил:
+Теодор:
+
+Не пиши реплики от имени героини.
+Не пересказывай реплики повествованием.
+Не сокращай самостоятельные действия персонажей.
+`
         },
         ...contents
       ],
@@ -806,7 +978,7 @@ async function callCloudflare(contents, stateText) {
     );
   }
 
-  return parseAIJson(raw);
+  return parseCloudflareResponse(raw, state);
 }
 
 // ======================================================
@@ -922,7 +1094,7 @@ app.post("/api/story", async (req, res) => {
         process.env.CLOUDFLARE_API_TOKEN &&
         process.env.CLOUDFLARE_ACCOUNT_ID
       ),
-      run: () => callCloudflare(contents, state.stateText)
+      run: () => callCloudflare(contents, state)
     },
 
     {
