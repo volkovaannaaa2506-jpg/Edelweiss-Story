@@ -289,8 +289,11 @@ memory — объект долговременной памяти.
 
 type сообщения: narration или character.
 Не добавляй сообщения от имени героини.
-В повествовании используй настоящее имя героини.
 `;
+
+// ======================================================
+// ПАМЯТЬ
+// ======================================================
 
 function emptyMemory() {
   return {
@@ -304,10 +307,6 @@ function emptyMemory() {
     currentScene: ""
   };
 }
-
-// ======================================================
-// ОБРАБОТКА ДОЛГОВРЕМЕННОЙ ПАМЯТИ
-// ======================================================
 
 function cleanMemory(value, previous = emptyMemory()) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -401,9 +400,6 @@ function cleanMemory(value, previous = emptyMemory()) {
   };
 }
 
-// Для отправки моделям используем компактную копию памяти.
-// Полная память при этом остаётся в игре и возвращается сервером.
-
 function compactMemory(memory) {
   const characters = {};
 
@@ -494,9 +490,6 @@ ${JSON.stringify(promptMemory)}
 function buildConversation(messages, hero) {
   const contents = [];
 
-  // Ограничиваем историю последними 8 сообщениями.
-  // Это снижает расход TPM у Groq.
-
   for (const m of messages.slice(-8)) {
     const role = m.type === "player" ? "user" : "assistant";
 
@@ -527,6 +520,76 @@ function buildConversation(messages, hero) {
   }
 
   return contents;
+}
+
+// ======================================================
+// ПРОВЕРКА ПОВТОРОВ РЕПЛИК
+// ======================================================
+
+function normalizeDialogueText(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[«»"'`]/g, "")
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function areSimilarLines(a, b) {
+  const first = normalizeDialogueText(a);
+  const second = normalizeDialogueText(b);
+
+  if (!first || !second) return false;
+  if (first === second) return true;
+
+  const wordsA = new Set(first.split(" "));
+  const wordsB = new Set(second.split(" "));
+
+  // Короткие фразы не сравниваем по сходству слов:
+  // иначе обычные короткие ответы могут ошибочно удаляться.
+  if (wordsA.size < 5 || wordsB.size < 5) return false;
+
+  const common = [...wordsA].filter(word => wordsB.has(word)).length;
+  const union = new Set([...wordsA, ...wordsB]).size;
+  const similarity = common / union;
+
+  return similarity >= 0.82;
+}
+
+function removeRepeatedCharacterLines(messages, previousMessages = []) {
+  const accepted = [];
+
+  const recentHistory = previousMessages
+    .filter(m => m && m.type === "character")
+    .slice(-12);
+
+  return messages.filter(message => {
+    // Повествование никогда не фильтруем.
+    if (message.type !== "character") return true;
+
+    const name = normalizeDialogueText(message.name);
+    const text = normalizeDialogueText(message.text);
+
+    if (!text) return false;
+
+    const alreadySaid = [...recentHistory, ...accepted].some(old => {
+      return (
+        normalizeDialogueText(old.name) === name &&
+        areSimilarLines(old.text, message.text)
+      );
+    });
+
+    if (alreadySaid) {
+      console.log(
+        `Удалена повторная реплика персонажа: ${message.name}`
+      );
+      return false;
+    }
+
+    accepted.push(message);
+    return true;
+  });
 }
 
 // ======================================================
@@ -576,7 +639,7 @@ function parseAIJson(raw) {
 // НОРМАЛИЗАЦИЯ ОТВЕТА
 // ======================================================
 
-function normalizeResult(result, state) {
+function normalizeResult(result, state, previousMessages = []) {
   if (!/^\d{2}:\d{2}$/.test(result.time || "")) {
     result.time = state.currentTime;
   }
@@ -609,14 +672,9 @@ function normalizeResult(result, state) {
     result.location = "Горный отель · холл";
   }
 
-  // ВАЖНО:
-  // Повествование не фильтруется.
-  // Самостоятельные действия персонажей сохраняются.
-
-  result.messages = result.messages
+  const normalizedMessages = result.messages
     .filter(message => {
       if (!message || typeof message !== "object") return false;
-
       return !/элионора/i.test(String(message.name || ""));
     })
     .map(message => ({
@@ -624,6 +682,13 @@ function normalizeResult(result, state) {
       name: String(message.name || "Повествование"),
       text: String(message.text || "")
     }));
+
+  // Убираем только повторные реплики персонажей.
+  // Повествование и действия персонажей сохраняются.
+  result.messages = removeRepeatedCharacterLines(
+    normalizedMessages,
+    previousMessages
+  );
 
   result.memory = cleanMemory(result.memory, state.safeMemory);
 
@@ -757,7 +822,6 @@ async function callCloudflare(contents, stateText) {
     );
   }
 
-  // Cloudflare может возвращать текст в разных полях.
   const raw =
     data.result?.response ||
     data.result?.text ||
@@ -818,7 +882,6 @@ async function callGroq(contents, stateText) {
 
         temperature: 0.8,
 
-        // Уменьшенный лимит ответа.
         max_completion_tokens: 1200,
 
         response_format: {
@@ -918,7 +981,12 @@ app.post("/api/story", async (req, res) => {
       );
 
       const result = await provider.run();
-      const normalized = normalizeResult(result, state);
+
+      const normalized = normalizeResult(
+        result,
+        state,
+        messages
+      );
 
       console.log(
         `${provider.name}: ответ получен успешно.`
