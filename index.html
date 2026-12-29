@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17242b">
+<title>Эдельвейс — новогодняя история</title>
+
+<style>
+:root{
+  --gold:#d9bd8b;
+  --glass:rgba(12,22,28,.82);
+  --line:#ffffff24;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  height:100%;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#f5f1e9;
+  background:#111c22;
+}
+body{min-height:100dvh;overflow:hidden}
+.scene{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transition:background-image .7s ease;
+}
+.scene:before{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  pointer-events:none;
+  opacity:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 90px 120px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 170px 70px,#fff 98%,transparent);
+  background-size:280px 220px;
+  animation:snowfall 22s linear infinite;
+}
+.scene.weather-snow:before{opacity:.28}
+.scene.weather-storm:before{
+  opacity:.58;
+  animation-duration:7s;
+}
+.scene.weather-clear:before{opacity:0}
+.scene:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#07121945,#071219a8);
+  pointer-events:none;
+}
+@keyframes snowfall{
+  from{transform:translateY(-30px)}
+  to{transform:translateY(100px)}
+}
+.app{
+  position:relative;
+  z-index:1;
+  height:100dvh;
+  max-width:900px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  background:rgba(7,18,25,.10);
+}
+header{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;
+  background:#101d24d9;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.brand{flex:1;min-width:0}
+.brand b{
+  display:block;
+  letter-spacing:.16em;
+  font:15px Georgia;
+}
+.brand small{
+  font-size:9px;
+  letter-spacing:.15em;
+  color:#c5c9c5;
+}
+.stat{
+  font-size:11px;
+  white-space:nowrap;
+  padding:8px 9px;
+  border:1px solid #d9bd8b55;
+  border-radius:11px;
+  background:#d9bd8b12;
+  color:#f2dfbf;
+}
+button{font:inherit;cursor:pointer}
+.menu{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:#ffffff12;
+  color:white;
+  font-size:19px;
+}
+.location{
+  text-align:center;
+  padding:10px 8px 2px;
+  font:11px Georgia;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:#e6ddce;
+  text-shadow:0 2px 6px #000;
+}
+.clock-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:5px 8px 8px;
+}
+.story-clock{
+  color:#f1dfbd;
+  font:12px Georgia;
+  letter-spacing:.08em;
+  text-shadow:0 2px 7px #000;
+}
+.clock-edit{
+  border:1px solid #d9bd8b66;
+  background:#d9bd8b18;
+  color:#f4dfbd;
+  border-radius:8px;
+  padding:4px 8px;
+  font-size:12px;
+}
+.feed{
+  flex:1;
+  overflow:auto;
+  padding:15px 13px 22px;
+  scroll-behavior:smooth;
+}
+.chapter{
+  text-align:center;
+  max-width:620px;
+  margin:3px auto 22px;
+  padding:18px;
+  border:1px solid #ffffff27;
+  border-radius:17px;
+  background:#0c171da8;
+  backdrop-filter:blur(10px);
+}
+.chapter small{
+  color:var(--gold);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+.chapter h1{
+  font:34px Georgia;
+  font-weight:400;
+  letter-spacing:.1em;
+  margin:8px;
+}
+.chapter p{
+  font:14px/1.6 Georgia;
+  color:#d8dedb;
+  margin:0;
+}
+.msg{
+  display:flex;
+  gap:10px;
+  max-width:690px;
+  margin:0 auto 16px;
+  align-items:flex-start;
+}
+.avatar{
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+  border-radius:50%;
+  object-fit:cover;
+  background:linear-gradient(145deg,#526c70,#263c45);
+  border:1px solid #d9bd8b99;
+  box-shadow:0 4px 14px #0007;
+}
+.avatar.empty{
+  display:grid;
+  place-items:center;
+  color:#f0d9ad;
+  font:22px Georgia;
+}
+.body{min-width:0;flex:1}
+.name{
+  font-size:12px;
+  color:var(--gold);
+  font-weight:650;
+  margin:2px 0 5px 2px;
+}
+.bubble{
+  font-size:14px;
+  line-height:1.58;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+padding:12px 14px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:3px 15px 15px 15px;
+  backdrop-filter:blur(7px);
+}
+.narration .bubble{
+  font:14px/1.7 Georgia;
+  background:#1b2526d9;
+  border-color:#d9bd8b55;
+  color:#e5e1d8;
+}
+.narration .name{
+  font:10px Georgia;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#c8c9bd;
+}
+.player{justify-content:flex-end}
+.player .avatar{order:2}
+.player .body{order:1}
+.player .name{
+  text-align:right;
+  color:#d8c4a3;
+}
+.player .bubble{
+  background:#304c58ed;
+  border-radius:15px 3px 15px 15px;
+}
+
+.composer{
+  padding:10px 12px calc(env(safe-area-inset-bottom) + 11px);
+  background:#0b151bef;
+  border-top:1px solid var(--line);
+  backdrop-filter:blur(15px);
+}
+.compose{
+  display:flex;
+  gap:8px;
+  max-width:760px;
+  margin:auto;
+  align-items:flex-end;
+}
+textarea{
+  flex:1;
+  min-height:46px;
+  max-height:120px;
+  resize:none;
+  border-radius:15px;
+  padding:12px 14px;
+  background:#ffffff10;
+  border:1px solid #ffffff2b;
+  color:white;
+  font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  outline:none;
+}
+textarea::placeholder{color:#aeb9b8}
+.send{
+  height:46px;
+  width:48px;
+  border:0;
+  border-radius:14px;
+  background:var(--gold);
+  color:#17232a;
+  font-size:20px;
+  font-weight:bold;
+}
+.send:disabled{opacity:.55}
+.hint{
+  text-align:center;
+  color:#a8b1b0;
+  font-size:10px;
+  margin-top:6px;
+}
+.overlay,.modal{
+  position:fixed;
+  inset:0;
+  z-index:5;
+  background:#0009;
+  display:none;
+}
+.overlay.open{
+  display:flex;
+  justify-content:flex-end;
+}
+.drawer{
+  width:min(350px,90vw);
+  height:100%;
+  overflow:auto;
+  background:#17262e;
+  padding:calc(env(safe-area-inset-top) + 16px) 15px calc(env(safe-area-inset-bottom) + 16px);
+  border-left:1px solid var(--line);
+}
+.drawer h2{
+  font:24px Georgia;
+  margin:12px 0 5px;
+}
+.drawer p{
+  font-size:12px;
+  color:#bdc7c5;
+  line-height:1.5;
+}
+.action{
+  width:100%;
+  padding:13px;
+  margin:6px 0;
+  border-radius:11px;
+  text-align:left;
+  color:#f4f1e9;
+  background:#ffffff0d;
+  border:1px solid var(--line);
+  font-size:13px;
+}
+.danger{
+  color:#efb4a9;
+  border-color:#efb4a933;
+}
+.branch{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:7px 0;
+  font-size:12px;
+}
+.branch.active{border-color:var(--gold)}
+.branch button{
+  margin-left:auto;
+  background:none;
+  border:0;
+  color:white;
+}
+.modal.open{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:linear-gradient(#08131bb8,#08131be8),url("https://cf.bstatic.com/xdata/images/hotel/max1024x768/783921518.jpg?k=ad68948b61be3387e38672ecc69e8bc4677643ca987ae1063db529c104445acb&o=") center/cover;
+}
+.dialog{
+  width:min(420px,100%);
+  background:#14242de8;
+  border:1px solid #d9bd8b66;
+  border-radius:20px;
+  padding:25px 22px;
+  box-shadow:0 20px 60px #0009;
+  backdrop-filter:blur(12px);
+}
+.dialog h2{
+  font:24px Georgia;
+  margin:0 0 8px;
+}
+.dialog p{
+  font-size:13px;
+  color:#c5cecb;
+  line-height:1.5;
+}
+.dialog input{
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#101b21;
+  color:white;
+  margin:7px 0 13px;
+}
+.dialog button{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#ffffff12;
+  color:white;
+}
+.dialog .primary{
+  background:var(--gold);
+  color:#17232a;
+  border:0;
+}
+.dialog .row-buttons{
+  display:flex;
+  gap:8px;
+}
+.dialog .row-buttons button{flex:1}
+#busy{
+  display:none;
+  text-align:center;
+  color:#d8c8a7;
+  font-size:12px;
+  padding:5px;
+}
+@media(min-width:700px){
+  .feed{padding:22px 28px}
+  .bubble{font-size:15px}
+}
+</style>
+</head>
+
+<body>
+<div class="scene" id="scene"></div>
+
+<div class="app">
+<header>
+  <button class="menu" id="openMenu" aria-label="Открыть меню">☰</button>
+  <div class="brand">
+    <b>Э Д Е Л Ь В Е Й С</b>
+    <small>НОВОГОДНЯЯ SURVIVAL-ИСТОРИЯ</small>
+  </div>
+  <div class="stat" id="day">ДЕНЬ 1</div>
+  <div class="stat" id="hunger">ГОЛОД · 0</div>
+</header>
+  <div class="location" id="location">Горный отель · холл</div>
+
+<div class="clock-row">
+  <div class="story-clock" id="storyClock">26 декабря 2026 · 09:00</div>
+  <button class="clock-edit" id="editClock" title="Изменить игровое время">✎ Время</button>
+</div>
+
+<main class="feed" id="feed"></main>
+<div id="busy">История продолжается…</div>
+
+<footer class="composer">
+  <div class="compose">
+    <textarea id="entry" rows="1" placeholder="Что делает или говорит героиня?"></textarea>
+    <button class="send" id="send">➤</button>
+  </div>
+  <div class="hint">Твои действия управляют героиней · ветка сохраняется на этом устройстве</div>
+</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <aside class="drawer">
+    <button class="action" id="closeMenu">← Закрыть</button>
+    <h2>Мои истории</h2>
+    <p>Сохранённые ветки можно открывать и продолжать.</p>
+    <button class="action" id="newBranch">＋ Новая история</button>
+    <div id="branches"></div>
+    <button class="action danger" id="deleteBranch">Удалить текущую ветку</button>
+    <button class="action danger" id="deleteAll">Удалить весь прогресс</button>
+  </aside>
+</div>
+
+<div class="modal" id="startModal">
+  <div class="dialog">
+    <h2>Добро пожаловать в «Эдельвейс»</h2>
+    <p>Как зовут твою героиню?</p>
+    <input id="heroName" maxlength="40" placeholder="Имя героини">
+    <button class="primary" id="startGame" style="width:100%">Начать историю</button>
+  </div>
+</div>
+
+<div class="modal" id="timeModal">
+  <div class="dialog">
+    <h2>Игровое время</h2>
+    <p>Установи время, с которого продолжится история.</p>
+    <input id="timeInput" type="time" value="09:00">
+    <div class="row-buttons">
+      <button id="cancelTime">Отмена</button>
+      <button class="primary" id="saveTime">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+const ENGINE_URL='https://edelweiss-engine.onrender.com/api/story';
+const KEY='edelweiss_branches_v2';
+
+const avatars={
+  'Михаил':'/01_01_Михаил.jpg',
+  'Теодор':'/02_05_Теодор.jpg',
+  'Марк':'/03_01_Марк.jpg',
+  'Стэйси':'/04_01_Стэйси.jpg',
+  'Нейтон':'/05_01_Нейтон.jpg',
+  'Алекс':'/06_01_Алекс.jpg',
+  'Эфи':'/07_01_Эфи.jpg',
+  'Клара':'/08_01_Клара.jpg',
+  'Элина':'/09_01_Элина.jpg',
+  'Ника':'/10_01_Ника.jpg',
+  'Артур':'/11_01_Артур.jpg',
+  'Анна':'/12_01_Анна.jpg',
+  'Натали':'/13_01_Натали.jpg',
+  'Мишель':'/14_01_Мишель.jpg'
+};
+
+const backgrounds={
+  default:'url("/bg-1.jpg")',
+  hotel:'url("/bg-2.jpg")',
+  room:'url("/bg-3.jpg")',
+  outside:'url("/bg-4.jpg")'
+};
+
+function emptyMemory(){
+  return{
+    facts:[],
+    relationships:{},
+    events:[]
+  };
+}
+
+function normalizeAvatarName(value){
+  return String(value||'')
+    .toLowerCase()
+    .replace(/ё/g,'е')
+    .replace(/[^а-яa-z]/gi,'');
+}
+
+const avatarAliases={
+  'стейси':'Стэйси',
+  'stacy':'Стэйси',
+  'нейтана':'Нейтон',
+  'нейтону':'Нейтон',
+  'михаила':'Михаил',
+  'михаилу':'Михаил',
+  'алекса':'Алекс',
+  'алексу':'Алекс',
+  'эфе':'Эфи',
+  'клару':'Клара',
+  'элину':'Элина',
+  'нику':'Ника',
+  'артура':'Артур',
+  'артуру':'Артур',
+  'теодора':'Теодор',
+  'теодору':'Теодор',
+  'марка':'Марк',
+  'марку':'Марк',
+  'анну':'Анна',
+  'наталья':'Натали',
+  'мишелью':'Мишель'
+};
+
+function avatarFor(name){
+  if(!name)return null;
+
+  const clean=normalizeAvatarName(name);
+  if(!clean)return null;
+
+  if(avatarAliases[clean]){
+    return avatars[avatarAliases[clean]]||null;
+  }
+
+  const keys=Object.keys(avatars).sort(
+    (a,b)=>b.length-a.length
+  );
+
+  let key=keys.find(
+    k=>normalizeAvatarName(k)===clean
+  );
+
+  if(!key){
+    key=keys.find(
+      k=>clean.startsWith(normalizeAvatarName(k))
+    );
+  }
+
+  if(!key){
+    key=keys.find(
+      k=>clean.includes(normalizeAvatarName(k))
+    );
+  }
+
+  return key?avatars[key]:null;
+}
+
+function freshState(name){
+  return{
+    id:'b'+Date.now(),
+    name:'Новая история',
+    hero:name||'',
+    day:1,
+    hunger:100,
+    location:'Отель «Эдельвейс»',
+    time:'09:00',
+    weather:'Снег',
+    power:'Есть',
+    background:'default',
+    messages:[],
+    memory:emptyMemory(),
+    created:Date.now(),
+    updated:Date.now()
+  };
+  }
+
+function loadBranches(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(KEY));
+    if(Array.isArray(saved)&&saved.length){
+      return saved;
+    }
+  }catch(error){
+    console.warn('Не удалось загрузить истории:',error);
+  }
+
+  return[];
+}
+
+let branches=loadBranches();
+let activeId=branches[0]?.id||null;
+
+function saveBranches(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(branches));
+  }catch(error){
+    console.warn('Не удалось сохранить истории:',error);
+  }
+}
+
+function current(){
+  return branches.find(b=>b.id===activeId)||null;
+}
+
+function ensureBranch(){
+  let b=current();
+
+  if(!b){
+    b=freshState('');
+    branches.push(b);
+    activeId=b.id;
+    saveBranches();
+  }
+
+  if(!Array.isArray(b.messages))b.messages=[];
+  if(!b.memory)b.memory=emptyMemory();
+  if(!b.time)b.time='09:00';
+  if(!b.location)b.location='Отель «Эдельвейс»';
+  if(!b.day)b.day=1;
+  if(typeof b.hunger!=='number')b.hunger=100;
+
+  return b;
+}
+
+function setBackground(name){
+  const scene=document.querySelector('.scene');
+  if(!scene)return;
+
+  const background=backgrounds[name]||backgrounds.default;
+  scene.style.backgroundImage=background;
+}
+
+function updateStats(){
+  const b=current();
+  if(!b)return;
+
+  const day=document.getElementById('dayValue');
+  const hunger=document.getElementById('hungerValue');
+  const location=document.getElementById('locationName');
+  const clock=document.getElementById('clockValue');
+
+  if(day)day.textContent=b.day;
+  if(hunger)hunger.textContent=b.hunger+'%';
+  if(location)location.textContent=b.location;
+  if(clock)clock.textContent=b.time;
+
+  setBackground(b.background);
+}
+
+function getMinutes(value){
+  const parts=String(value||'09:00').split(':');
+  const hours=Number(parts[0])||0;
+  const minutes=Number(parts[1])||0;
+
+  return hours*60+minutes;
+}
+
+function formatTime(total){
+  const normalized=((total%1440)+1440)%1440;
+  const hours=Math.floor(normalized/60);
+  const minutes=normalized%60;
+
+  return String(hours).padStart(2,'0')+':'+
+    String(minutes).padStart(2,'0');
+}
+
+function actionMinutes(text){
+  const value=String(text||'').toLowerCase();
+
+  if(/подожд|ждал|ожидал|ожидала/.test(value))return 15;
+  if(/поговор|обсуд|разговор/.test(value))return 10;
+  if(/поднял|спустил|вышел|вышла|зашел|зашла/.test(value))return 5;
+  if(/осмотр|искал|искала|прогуля/.test(value))return 15;
+  if(/поел|поела|завтрак|обед|ужин/.test(value))return 25;
+
+  return 3;
+}
+
+function advanceTime(minutes){
+  const b=current();
+  if(!b)return;
+
+  b.time=formatTime(getMinutes(b.time)+minutes);
+  b.updated=Date.now();
+
+  saveBranches();
+  updateStats();
+}
+
+function getStoryDate(){
+  const b=current();
+  if(!b)return'Зимний день';
+
+  return'День '+b.day;
+}
+function makeMessage(type,text,name=''){
+return{
+id:'m'+Date.now()+Math.random().toString(16).slice(2),
+type,
+text:String(text||''),
+name,
+time:current()?.time||'09:00',
+created:Date.now()
+};
+}
+
+function addMessage(type,text,name=''){
+const b=ensureBranch();
+
+b.messages.push(makeMessage(type,text,name));
+b.updated=Date.now();
+
+saveBranches();
+render();
+
+return b.messages[b.messages.length-1];
+}
+
+function escapeHTML(value){
+return String(value??'').replace(/[&<>"']/g,char=>({
+'&':'&',
+'<':'<',
+'>':'>',
+'"':'"',
+"'":'''
+})[char]);
+}
+
+function render(){
+const b=current();
+if(!b)return;
+
+const feed=document.getElementById('feed');
+if(!feed)return;
+
+feed.innerHTML='';
+
+b.messages.forEach(message=>{
+const item=document.createElement('div');
+item.className='message '+(message.type||'narration');
+
+if(message.type==='player'){
+  item.classList.add('player');
+  item.innerHTML=
+    '<div class="bubble">'+escapeHTML(message.text)+'</div>';
+}else if(message.type==='character'){
+  const avatar=avatarFor(message.name);
+  item.classList.add('character');
+
+  item.innerHTML=
+    (avatar?
+      '<img class="avatar" src="'+escapeHTML(avatar)+'" alt="">':
+      '<div class="avatar"></div>')+
+    '<div class="message-content">'+
+      '<div class="character-name">'+escapeHTML(message.name)+'</div>'+
+      '<div class="bubble">'+escapeHTML(message.text)+'</div>'+
+    '</div>';
+}else{
+  item.classList.add('narration');
+  item.innerHTML=
+    '<div class="bubble">'+escapeHTML(message.text)+'</div>';
+}
+
+feed.appendChild(item);
+});
+
+feed.scrollTop=feed.scrollHeight;
+
+updateStats();
+renderBranches();
+}
+
+function renderBranches(){
+const list=document.getElementById('branchList');
+if(!list)return;
+
+list.innerHTML='';
+
+branches.forEach(branch=>{
+const item=document.createElement('button');
+item.className='branch'+
+(branch.id===activeId?' active':'');
+
+item.type='button';
+
+const title=branch.name||'Новая история';
+const subtitle=branch.hero||'Имя героини не указано';
+
+item.innerHTML=
+  '<span class="branch-title">'+escapeHTML(title)+'</span>'+
+  '<span class="branch-subtitle">'+escapeHTML(subtitle)+'</span>';
+
+item.addEventListener('click',()=>{
+  activeId=branch.id;
+  saveBranches();
+  render();
+  closeDrawer();
+});
+
+list.appendChild(item);
+});
+}
+
+function openDrawer(){
+const overlay=document.getElementById('overlay');
+if(overlay)overlay.classList.add('show');
+}
+
+function closeDrawer(){
+const overlay=document.getElementById('overlay');
+if(overlay)overlay.classList.remove('show');
+}
+
+function openStart(){
+const modal=document.getElementById('startModal');
+const input=document.getElementById('heroName');
+
+if(modal)modal.classList.add('show');
+if(input)input.focus();
+}
+
+function closeStart(){
+const modal=document.getElementById('startModal');
+if(modal)modal.classList.remove('show');
+}
+
+function startNewGame(){
+const input=document.getElementById('heroName');
+const name=String(input?.value||'').trim();
+
+if(!name){
+if(input)input.focus();
+return;
+}
+
+const b=freshState(name);
+
+b.messages.push(makeMessage(
+'narration',
+'История начинается. За окнами отеля «Эдельвейс» падает снег.'
+));
+
+branches.push(b);
+activeId=b.id;
+
+saveBranches();
+closeStart();
+render();
+
+sendIntro();
+}
+
+document.getElementById('startGame')?.addEventListener(
+'click',
+startNewGame
+);
+
+document.getElementById('heroName')?.addEventListener(
+'keydown',
+event=>{
+if(event.key==='Enter')startNewGame();
+}
+);
+function openTimeModal(){
+const b=current();
+if(!b)return;
+
+const modal=document.getElementById('timeModal');
+const input=document.getElementById('timeInput');
+
+if(input)input.value=b.time||'09:00';
+if(modal)modal.classList.add('show');
+}
+
+function closeTimeModal(){
+const modal=document.getElementById('timeModal');
+if(modal)modal.classList.remove('show');
+}
+
+function saveManualTime(){
+const b=current();
+const input=document.getElementById('timeInput');
+
+if(!b||!input||!input.value)return;
+
+b.time=input.value;
+b.updated=Date.now();
+
+saveBranches();
+updateStats();
+closeTimeModal();
+
+askAI('Игровое время вручную изменено игроком. Теперь текущее время '+b.time+'. Продолжай историю с учётом этого времени.');
+}
+
+document.getElementById('cancelTime')?.addEventListener(
+'click',
+closeTimeModal
+);
+
+document.getElementById('saveTime')?.addEventListener(
+'click',
+saveManualTime
+);
+
+function buildContext(prompt){
+const b=ensureBranch();
+
+let history=b.messages.slice(-9);
+
+if(history.length&&history[history.length-1].type==='player'){
+history=history.slice(0,-1);
+}
+
+const historyText=history.map(message=>{
+if(message.type==='player'){
+return'ИГРОК: '+message.text;
+}
+
+if(message.type==='character'){
+  return(message.name||'ПЕРСОНАЖ')+': '+message.text;
+}
+
+return'ПОВЕСТВОВАНИЕ: '+message.text;
+}).join('\n');
+
+return[
+'Ты — движок интерактивной survival-истории «Эдельвейс».',
+'Продолжай события последовательно, учитывая предыдущие сообщения.',
+'',
+'ВАЖНЫЕ ПРАВИЛА:',
+'1. Главная героиня — '+(b.hero||'главная героиня')+'.',
+'2. Не управляй действиями и репликами героини вместо игрока.',
+'3. Михаил — посетитель отеля. Он не администратор.',
+'4. Теодор — администратор отеля.',
+'5. Никогда не меняй роли Михаила и Теодора местами.',
+'6. Не придумывай персонажам новые должности без сюжетных оснований.',
+'7. Персонажи должны помнить произошедшие события и собственные разговоры.',
+'8. Отношения персонажей развиваются постепенно в зависимости от поступков и реплик героини.',
+'9. Не перескакивай через события и не противоречь уже установленным фактам.',
+'10.Пиши короткими сообщениями, как в живом ролевом чате. Не создавай длинные литературные полотна.',
+'',
+'ТЕКУЩЕЕ СОСТОЯНИЕ ИСТОРИИ:',
+'День: '+b.day,
+'Время: '+b.time,
+'Место: '+b.location,
+'Погода: '+b.weather,
+'Электричество: '+b.power,
+'Голод: '+b.hunger+'%.',
+'',
+'ПРЕДЫДУЩИЕ СОБЫТИЯ:',
+historyText||'История только начинается.',
+'',
+'НОВОЕ СООБЩЕНИЕ ИГРОКА:',
+prompt,
+'',
+'ФОРМАТ ОТВЕТА:',
+'ПОВЕСТВОВАНИЕ: описание происходящего, если оно необходимо.',
+'Имя персонажа: короткая реплика.',
+'Каждую реплику персонажа пиши с новой строки.',
+'Не добавляй технические комментарии и не объясняй правила игроку.'
+].join('\n');
+}
+
+function sendIntro(){
+askAI(
+'Начни первую сцену истории. Героиня прибывает в зимний отель «Эдельвейс». Создай атмосферу загадочного новогоднего отеля и постепенно познакомь её с происходящим. Не торопи события.'
+);
+}
+
+function parseAIResponse(raw){
+const text=String(raw||'').trim();
+if(!text)return[];
+
+const result=[];
+const lines=text.split(/\r?\n/);
+
+let narration=[];
+let currentCharacter=null;
+let characterText=[];
+
+function flushNarration(){
+const value=narration.join('\n').trim();
+if(value){
+result.push({
+type:'narration',
+text:value
+});
+}
+narration=[];
+}
+
+function flushCharacter(){
+const value=characterText.join('\n').trim();
+if(value&&currentCharacter){
+result.push({
+type:'character',
+name:currentCharacter,
+text:value
+});
+}
+currentCharacter=null;
+characterText=[];
+}
+
+function flushAll(){
+flushCharacter();
+flushNarration();
+}
+for(const line of lines){
+const trimmed=line.trim();
+
+if(!trimmed){
+  if(currentCharacter){
+    characterText.push('');
+  }else if(narration.length){
+    narration.push('');
+  }
+  continue;
+}
+
+const narrativeMatch=trimmed.match(/^ПОВЕСТВОВАНИЕ\s*:\s*(.*)$/i);
+
+if(narrativeMatch){
+  flushAll();
+  if(narrativeMatch[1])narration.push(narrativeMatch[1]);
+  continue;
+}
+
+if(/^ПОВЕСТВОВАНИЕ$/i.test(trimmed)){
+  flushAll();
+  continue;
+}
+
+const characterMatch=trimmed.match(/^([А-ЯЁ][а-яё]{1,20})\s*:\s*(.*)$/);
+
+if(characterMatch&&avatarFor(characterMatch[1])){
+  flushAll();
+  currentCharacter=characterMatch[1];
+  if(characterMatch[2])characterText.push(characterMatch[2]);
+  continue;
+}
+
+if(currentCharacter){
+  characterText.push(trimmed);
+}else{
+  narration.push(trimmed);
+}
+}
+
+flushAll();
+
+if(!result.length){
+return[{type:'narration',text}];
+}
+
+return result;
+}
+
+let requestInProgress=false;
+
+async function askAI(prompt){
+const b=ensureBranch();
+
+if(requestInProgress)return;
+
+requestInProgress=true;
+
+const sendButton=document.getElementById('sendButton');
+if(sendButton)sendButton.disabled=true;
+
+const busy=document.getElementById('busy');
+if(busy)busy.classList.add('show');
+
+try{
+const requestMessage=buildContext(prompt);
+
+const response=await fetch(ENGINE_URL,{
+  method:'POST',
+  headers:{
+    'Content-Type':'application/json'
+  },
+  body:JSON.stringify({
+    storyId:'edelweiss',
+    sessionId:b.id,
+    message:requestMessage
+  })
+});
+
+let data={};
+
+try{
+  data=await response.json();
+}catch(error){
+  throw new Error('Сервер вернул некорректный ответ.');
+}
+
+if(!response.ok){
+  throw new Error(
+    data.error||'Ошибка сервера: '+response.status
+  );
+}
+
+const answer=String(data.text||'').trim();
+
+if(!answer){
+  throw new Error('Движок не вернул текст ответа.');
+}
+
+const messages=parseAIResponse(answer);
+
+messages.forEach(message=>{
+  b.messages.push(makeMessage(
+    message.type,
+    message.text,
+    message.name||''
+  ));
+});
+
+b.updated=Date.now();
+saveBranches();
+render();
+}catch(error){
+console.error('[Edelweiss Engine]',error);
+
+addMessage(
+  'narration',
+  'Не удалось получить ответ от движка: '+error.message
+);
+}finally{
+requestInProgress=false;
+
+if(sendButton)sendButton.disabled=false;
+if(busy)busy.classList.remove('show');
+}
+}
+
+function send(){
+const input=document.getElementById('messageInput');
+if(!input)return;
+
+const prompt=input.value.trim();
+if(!prompt||requestInProgress)return;
+
+input.value='';
+input.style.height='auto';
+
+advanceTime(actionMinutes(prompt));
+
+addMessage('player',prompt);
+
+askAI(prompt);
+}
+
+document.getElementById('sendButton')?.addEventListener(
+'click',send
+);
+
+document.getElementById('messageInput')?.addEventListener(
+'keydown',
+event=>{
+if(event.key==='Enter'&&!event.shiftKey){
+event.preventDefault();
+send();
+}
+}
+);
+
+document.getElementById('messageInput')?.addEventListener(
+'input',
+event=>{
+const input=event.target;
+input.style.height='auto';
+input.style.height=Math.min(input.scrollHeight,130)+'px';
+}
+);
+
+document.getElementById('menuButton')?.addEventListener(
+'click',
+openDrawer
+);
+
+document.getElementById('closeDrawer')?.addEventListener(
+'click',
+closeDrawer
+);
+
+document.getElementById('newBranch')?.addEventListener(
+'click',
+()=>{
+closeDrawer();
+openStart();
+}
+);
+
+document.getElementById('editClock')?.addEventListener(
+'click',
+openTimeModal
+);
+document.getElementById('deleteBranch')?.addEventListener(
+'click',
+()=>{
+const b=current();
+if(!b)return;
+
+if(!confirm('Удалить эту историю?'))return;
+
+branches=branches.filter(item=>item.id!==activeId);
+activeId=branches[0]?.id||null;
+
+saveBranches();
+
+if(!activeId){
+  const fresh=freshState('');
+  branches.push(fresh);
+  activeId=fresh.id;
+  saveBranches();
+  closeDrawer();
+  openStart();
+}else{
+  render();
+  closeDrawer();
+}
+}
+);
+
+document.getElementById('deleteAll')?.addEventListener(
+'click',
+()=>{
+if(!confirm('Удалить все истории и начать заново?'))return;
+
+branches=[];
+activeId=null;
+
+saveBranches();
+
+const fresh=freshState('');
+branches.push(fresh);
+activeId=fresh.id;
+
+saveBranches();
+render();
+closeDrawer();
+openStart();
+}
+);
+
+document.getElementById('overlay')?.addEventListener(
+'click',
+event=>{
+if(event.target.id==='overlay'){
+closeDrawer();
+}
+}
+);
+
+document.getElementById('timeModal')?.addEventListener(
+'click',
+event=>{
+if(event.target.id==='timeModal'){
+closeTimeModal();
+}
+}
+);
+
+document.getElementById('startModal')?.addEventListener(
+'click',
+event=>{
+if(event.target.id==='startModal'){
+closeStart();
+}
+}
+);
+
+function initialize(){
+if(!branches.length){
+const fresh=freshState('');
+branches.push(fresh);
+activeId=fresh.id;
+saveBranches();
+}
+
+if(!activeId||!branches.some(b=>b.id===activeId)){
+activeId=branches[0].id;
+}
+
+render();
+
+const b=current();
+
+if(b&&!b.hero){
+openStart();
+}
+}
+
+initialize();
+  
+  
+  
