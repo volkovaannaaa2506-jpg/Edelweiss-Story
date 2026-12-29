@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17242b">
 <title>Эдельвейс — новогодняя история</title>
+
 <style>
 :root{--gold:#d9bd8b;--glass:rgba(12,22,28,.82);--line:#ffffff24}
 *{box-sizing:border-box}
@@ -15,7 +17,6 @@ body{min-height:100dvh;overflow:hidden}
 .scene.weather-snow:before{opacity:.28}
 .scene.weather-storm:before{opacity:.58;animation-duration:7s}
 .scene.weather-clear:before{opacity:0}
-.scene.weather-rain:before{opacity:.22;animation-duration:5s}
 .scene:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07121945,#071219a8);pointer-events:none}
 @keyframes snowfall{from{transform:translateY(-30px)}to{transform:translateY(100px)}}
 .app{position:relative;z-index:1;height:100dvh;max-width:900px;margin:auto;display:flex;flex-direction:column;background:rgba(7,18,25,.10)}
@@ -78,8 +79,10 @@ textarea::placeholder{color:#aeb9b8}
 @media(min-width:700px){.feed{padding:22px 28px}.bubble{font-size:15px}}
 </style>
 </head>
+
 <body>
 <div class="scene" id="scene"></div>
+
 <div class="app">
 <header>
 <button class="menu" id="openMenu" aria-label="Открыть меню">☰</button>
@@ -87,13 +90,17 @@ textarea::placeholder{color:#aeb9b8}
 <div class="stat" id="day">ДЕНЬ 1</div>
 <div class="stat" id="hunger">ГОЛОД · 0</div>
 </header>
+
 <div class="location" id="location">Горный отель · холл</div>
+
 <div class="clock-row">
 <div class="story-clock" id="storyClock">26 декабря 2026 · 09:00</div>
 <button class="clock-edit" id="editClock" title="Изменить игровое время">✎ Время</button>
 </div>
+
 <main class="feed" id="feed"></main>
 <div id="busy">История продолжается…</div>
+
 <footer class="composer">
 <div class="compose">
 <textarea id="entry" rows="1" placeholder="Что делает или говорит героиня?"></textarea>
@@ -102,6 +109,7 @@ textarea::placeholder{color:#aeb9b8}
 <div class="hint">Твои действия управляют героиней · ветка сохраняется на этом устройстве</div>
 </footer>
 </div>
+
 <div class="overlay" id="overlay">
 <aside class="drawer">
 <button class="action" id="closeMenu">← Закрыть</button>
@@ -113,6 +121,7 @@ textarea::placeholder{color:#aeb9b8}
 <button class="action danger" id="deleteAll">Удалить весь прогресс</button>
 </aside>
 </div>
+
 <div class="modal open" id="startModal">
 <div class="dialog">
 <div style="text-align:center;color:#d9bd8b;letter-spacing:.28em;font:12px Georgia;margin-bottom:14px">НОВОГОДНЯЯ ИСТОРИЯ</div>
@@ -123,6 +132,7 @@ textarea::placeholder{color:#aeb9b8}
 <button class="primary" id="start" style="width:100%;font-weight:650">Начать историю</button>
 </div>
 </div>
+
 <div class="modal" id="clockModal">
 <div class="dialog">
 <h2>Игровое время</h2>
@@ -135,12 +145,26 @@ textarea::placeholder{color:#aeb9b8}
 </div>
 </div>
 </div>
+
 <script>
 (()=>{
 'use strict';
 
 const $=id=>document.getElementById(id);
 const KEY='edelweiss_branches_v2';
+
+function emptyMemory(){
+return{
+summary:'',
+characters:{},
+relationshipsBetweenCharacters:'',
+events:[],
+promises:[],
+secrets:[],
+openThreads:[],
+currentScene:''
+};
+}
 
 const avatars={
 'Михаил':'/01_01_Михаил.jpg',
@@ -190,7 +214,6 @@ return String(value||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z]/
 
 const avatarAliases={
 'стейси':'Стэйси',
-'стэйси':'Стэйси',
 'stacy':'Стэйси',
 'нейтан':'Нейтон',
 'нейтон':'Нейтон',
@@ -220,22 +243,11 @@ function avatarFor(name){
 if(!name)return null;
 const clean=normalizeAvatarName(name);
 if(!clean)return null;
-
-if(avatarAliases[clean]){
-return avatars[avatarAliases[clean]]||null;
-}
-
+if(avatarAliases[clean])return avatars[avatarAliases[clean]]||null;
 const keys=Object.keys(avatars).sort((a,b)=>b.length-a.length);
 let key=keys.find(k=>normalizeAvatarName(k)===clean);
-
-if(!key){
-key=keys.find(k=>clean.startsWith(normalizeAvatarName(k)));
-}
-
-if(!key){
-key=keys.find(k=>clean.includes(normalizeAvatarName(k)));
-}
-
+if(!key)key=keys.find(k=>clean.startsWith(normalizeAvatarName(k)));
+if(!key)key=keys.find(k=>clean.includes(normalizeAvatarName(k)));
 return key?avatars[key]:null;
 }
 
@@ -245,6 +257,7 @@ return{
 active:id,
 branches:[{
 id,hero:'',day:1,hunger:0,
+memory:emptyMemory(),
 location:'Горный отель · холл',
 time:'09:00',weather:'snow',power:'on',bg:'default',
 messages:[{
@@ -264,6 +277,7 @@ if(!s.active)s.active=s.branches[0].id;
 s.branches.forEach(b=>{
 if(!b.time)b.time='09:00';
 if(!b.day)b.day=1;
+if(!b.memory)b.memory=emptyMemory();
 });
 return s;
 }
@@ -273,8 +287,13 @@ return freshState();
 
 let state=load(),active=state.active;
 
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
-function cur(){return state.branches.find(x=>x.id===active)||state.branches[0];}
+function save(){
+localStorage.setItem(KEY,JSON.stringify(state));
+}
+
+function cur(){
+return state.branches.find(x=>x.id===active)||state.branches[0];
+}
 
 function weatherKind(weather){
 const w=String(weather||'').toLowerCase();
@@ -330,8 +349,10 @@ $('hunger').textContent='ГОЛОД · '+(b.hunger||0);
 $('location').textContent=b.location||'Горный отель';
 $('storyClock').textContent=storyDate(b.day||1)+' · '+(b.time||'09:00');
 updateBackground();
+
 const feed=$('feed');
 feed.innerHTML='';
+
 const chapter=document.createElement('section');
 chapter.className='chapter';
 const small=document.createElement('small');
@@ -342,6 +363,7 @@ const p=document.createElement('p');
 p.textContent='Горный отель. Зимние каникулы. Пока никто не знает, что эта поездка изменит всё.';
 chapter.append(small,h,p);
 feed.append(chapter);
+
 (b.messages||[]).forEach(m=>feed.append(makeMessage(m)));
 feed.scrollTop=feed.scrollHeight;
 renderBranches();
@@ -405,7 +427,12 @@ $('branches').append(row);
 });
 }
 
-function add(m){cur().messages.push(m);save();render();}
+function add(m){
+cur().messages.push(m);
+save();
+render();
+}
+
 function openStart(){
 $('startModal').classList.add('open');
 $('hero').value=cur().hero||'';
@@ -498,16 +525,21 @@ askAI('Начни первый день. Системные часы: '+cur().ti
 
 async function askAI(prompt,advance=true,manual=false){
 const b=cur();
+
 if(advance){
 const base=totalMinutes(b.day,b.time);
 setFromTotal(b,base+actionMinutes(prompt));
 }
+
 const requestDay=b.day,requestTime=b.time,requestTotal=totalMinutes(requestDay,requestTime);
+
 $('busy').style.display='block';
 $('send').disabled=true;
 
 try{
-const messages=(b.messages.length&&b.messages[b.messages.length-1].type==='player')?b.messages:[...b.messages,{type:'player',name:b.hero,text:prompt}];
+const messages=(b.messages.length&&b.messages[b.messages.length-1].type==='player')
+?b.messages
+:[...b.messages,{type:'player',name:b.hero,text:prompt}];
 
 const instruction=manual
 ?'\n\nСИСТЕМНАЯ КОМАНДА: игрок только что вручную установил часы на '+requestTime+'. Это точное текущее время. Не изменяй его в этом ответе и не описывай другое время.'
@@ -519,10 +551,15 @@ const response=await fetch('/api/story',{
 method:'POST',
 headers:{'Content-Type':'application/json'},
 body:JSON.stringify({
-hero:b.hero,day:requestDay,hunger:b.hunger||0,
+hero:b.hero,
+day:requestDay,
+hunger:b.hunger||0,
 location:b.location||'Горный отель · холл',
-time:requestTime,weather:b.weather||'snow',
-power:b.power||'on',messages:requestMessages
+time:requestTime,
+weather:b.weather||'snow',
+power:b.power||'on',
+messages:requestMessages,
+memory:b.memory||emptyMemory()
 })
 });
 
@@ -536,6 +573,11 @@ b.hunger=Number(data.hunger??b.hunger)||0;
 b.location=data.location||b.location;
 b.weather=data.weather||b.weather;
 b.power=data.power||b.power;
+
+// Сохраняем долговременную память именно этой ветки.
+if(data.memory&&typeof data.memory==='object'){
+b.memory=data.memory;
+}
 
 if(!manual&&/^\d{2}:\d{2}$/.test(data.time||'')){
 const [hh,mm]=data.time.split(':').map(Number);
@@ -552,6 +594,7 @@ b.time=requestTime;
 }
 
 b.bg=chooseBackground(b.location,b.weather,b.power);
+
 (data.messages||[]).forEach(m=>{
 if(m.text)b.messages.push({
 type:m.type==='narration'?'narration':'character',
@@ -574,14 +617,17 @@ $('send').disabled=false;
 function send(){
 const v=$('entry').value.trim();
 if(!v||$('send').disabled)return;
+
 $('entry').value='';
 add({type:'player',name:cur().hero,text:v});
+
 const manualTime=parseManualTime(v);
 if(manualTime){
 applyManualTime(manualTime,false);
 askAI('Игрок вручную установил игровое время на '+manualTime+'. Подтверди это в контексте сцены и продолжи историю, не меняя время.',false,true);
 return;
 }
+
 askAI(v,true,false);
 }
 
@@ -598,8 +644,10 @@ $('closeMenu').onclick=()=>$('overlay').classList.remove('open');
 
 $('newBranch').onclick=()=>{
 const id='b'+Date.now();
+
 state.branches.push({
 id,hero:'',day:1,hunger:0,
+memory:emptyMemory(),
 location:'Горный отель · холл',
 time:'09:00',weather:'snow',power:'on',bg:'default',
 messages:[{
@@ -608,6 +656,7 @@ name:'Пролог',
 text:'26 декабря 2026 года. Новая история начинается в горном отеле «Эдельвейс». Вы с Марком только что приехали на зимние новогодние каникулы.'
 }]
 });
+
 active=id;
 state.active=active;
 save();
