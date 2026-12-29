@@ -457,28 +457,22 @@ async function callCloudflare(contents, stateText) {
     process.env.CLOUDFLARE_MODEL ||
     "@cf/meta/llama-3.1-8b-instruct";
 
-  const conversationText = contents
-    .map(item => {
-      const role = item.role === "assistant" ? "Предыдущий ответ ИИ" : "Сообщение игрока";
-      return `${role}:\n${item.content}`;
-    })
-    .join("\n\n");
+  const messages = [
+    {
+      role: "system",
+      content:
+        STORY_RULES +
+        "\n\n" +
+        stateText +
+        "\n\nПродолжай историю. Верни только корректный JSON."
+    },
+    ...contents
+  ];
 
-  const prompt = `
-${STORY_RULES}
-
-${stateText}
-
-ИСТОРИЯ ДИАЛОГА:
-${conversationText}
-
-Продолжи историю с учётом всей истории и состояния игры.
-Верни только один корректный JSON-объект. Не используй Markdown.
-`;
-
+  // ВАЖНО: слеши в названии модели нельзя кодировать через encodeURIComponent.
   const url =
     `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}` +
-    `/ai/run/${encodeURIComponent(model)}`;
+    `/ai/run/${model}`;
 
   const response = await fetch(url, {
     method: "POST",
@@ -487,7 +481,7 @@ ${conversationText}
       "Content-Type": "application/json"
     },
     body: JSON.stringify({
-      prompt,
+      messages,
       max_tokens: 2500,
       temperature: 0.9
     })
@@ -520,7 +514,7 @@ async function callGroq(contents, stateText) {
 
   const model =
     process.env.GROQ_MODEL ||
-    "llama-3.3-70b-versatile";
+    "openai/gpt-oss-120b";
 
   const messages = [
     {
@@ -663,3 +657,4 @@ const port = process.env.PORT || 3000;
 app.listen(port, "0.0.0.0", () => {
   console.log(`Edelweiss listening on ${port}`);
 });
+
