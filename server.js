@@ -10,7 +10,7 @@ const app = express();
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 app.use(express.json({ limit: "5mb" }));
-app.use(express.static(path.join(root, "public")));
+app.use(express.static(root));
 
 // ======================================================
 // ПРОВЕРКА ПРОВАЙДЕРОВ
