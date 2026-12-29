@@ -682,26 +682,44 @@ const timeModal = $("timeModal");
 ========================================= */
 
 const CHARACTERS = {
-  "Михаил": {
-    avatar: "/01_01_Михаил.jpg"
-  },
-
-  "Теодор": {
-    avatar: "/02_05_Теодор.jpg"
-  },
-
-  "Анна": {
-    avatar: "/03_01_Анна.jpg"
-  },
-
-  "Александр": {
-    avatar: "/04_01_Александр.jpg"
-  },
-
-  "Елена": {
-    avatar: "/05_01_Елена.jpg"
-  }
+const CHARACTERS = {
+  "Михаил": { avatar: "/public/01_01_Михаил.jpg" },
+  "Алекс": { avatar: "/public/01_02_Алекс.jpg" },
+  "Эфи": { avatar: "/public/01_03_Эфи.jpg" },
+  "Клара": { avatar: "/public/01_04_Клара.jpg" },
+  "Элина": { avatar: "/public/01_05_Элина.jpg" },
+  "Ника": { avatar: "/public/02_01_Ника.jpg" },
+  "Нейтон": { avatar: "/public/02_02_Нейтон.jpg" },
+  "Артур": { avatar: "/public/02_03_Артур.jpg" },
+  "Элисон": { avatar: "/public/02_04_Элисон.jpg" },
+  "Теодор": { avatar: "/public/02_05_Теодор.jpg" },
+  "Стэйси": { avatar: "/public/03_01_Стэйси.jpg" },
+  "Марк": { avatar: "/public/03_02_Марк.jpg" },
+  "Анна": { avatar: "/public/03_03_Анна.jpg" },
+  "Натали": { avatar: "/public/03_04_Натали.jpg" },
+  "Мишель": { avatar: "/public/03_05_Мишель.jpg" },
+  "Александр": { avatar: "/public/01_02_Алекс.jpg" }
 };
+
+const BACKGROUNDS = [
+  { words: ["холл", "лобби"], file: "bg-lobby.jpg" },
+  { words: ["ресепшен", "стойка"], file: "bg-reception.jpg" },
+  { words: ["ресторан"], file: "bg-restaurant.jpg" },
+  { words: ["бар"], file: "bg-bar.jpg" },
+  { words: ["коридор"], file: "bg-corridor.jpg" },
+  { words: ["номер", "комната"], file: "bg-room.jpg" },
+  { words: ["люкс"], file: "bg-suite.jpg" },
+  { words: ["балкон"], file: "bg-balcony.jpg" },
+  { words: ["терраса"], file: "bg-terrace.jpg" },
+  { words: ["бассейн"], file: "bg-pool.jpg" },
+  { words: ["спа"], file: "bg-spa.jpg" },
+  { words: ["парковка"], file: "bg-parking.jpg" },
+  { words: ["лес"], file: "bg-forest.jpg" },
+  { words: ["дорога"], file: "bg-road.jpg" },
+  { words: ["горы"], file: "bg-mountains.jpg" },
+  { words: ["улица", "снаружи"], file: "bg-exterior.jpg" }
+];
+  };
 
 /* =========================================
    СОСТОЯНИЕ ИГРЫ
