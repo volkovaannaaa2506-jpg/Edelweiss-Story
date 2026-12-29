@@ -1,0 +1,2808 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17242b">
+<title>Эдельвейс — новогодняя история</title>
+
+<style>
+:root{
+  --gold:#d9bd8b;
+  --glass:rgba(12,22,28,.82);
+  --line:#ffffff24;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  height:100%;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#f5f1e9;
+  background:#111c22;
+}
+
+body{
+  min-height:100dvh;
+  overflow:hidden;
+}
+
+.scene{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  transition:background-image .7s ease;
+}
+
+.scene:before{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  pointer-events:none;
+  opacity:0;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 90px 120px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 170px 70px,#fff 98%,transparent);
+  background-size:280px 220px;
+  animation:snowfall 22s linear infinite;
+}
+
+.scene.weather-snow:before{opacity:.28}
+
+.scene.weather-storm:before{
+  opacity:.58;
+  animation-duration:7s;
+}
+
+.scene.weather-clear:before{opacity:0}
+
+.scene:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#07121945,#071219a8);
+  pointer-events:none;
+}
+
+@keyframes snowfall{
+  from{transform:translateY(-30px)}
+  to{transform:translateY(100px)}
+}
+
+.app{
+  position:relative;
+  z-index:1;
+  height:100dvh;
+  max-width:900px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  background:rgba(7,18,25,.10);
+}
+
+header{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;
+  background:#101d24d9;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+
+.brand{
+  flex:1;
+  min-width:0;
+}
+
+.brand b{
+  display:block;
+  letter-spacing:.16em;
+  font:15px Georgia;
+}
+
+.brand small{
+  font-size:9px;
+  letter-spacing:.15em;
+  color:#c5c9c5;
+}
+
+.stat{
+  font-size:11px;
+  white-space:nowrap;
+  padding:8px 9px;
+  border:1px solid #d9bd8b55;
+  border-radius:11px;
+  background:#d9bd8b12;
+  color:#f2dfbf;
+}
+
+button{
+  font:inherit;
+  cursor:pointer;
+}
+
+.menu{
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:#ffffff12;
+  color:white;
+  font-size:19px;
+}
+
+.location{
+  text-align:center;
+  padding:10px 8px 2px;
+  font:11px Georgia;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:#e6ddce;
+  text-shadow:0 2px 6px #000;
+}
+
+.clock-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  padding:5px 8px 8px;
+}
+
+.story-clock{
+  color:#f1dfbd;
+  font:12px Georgia;
+  letter-spacing:.08em;
+  text-shadow:0 2px 7px #000;
+}
+
+.clock-edit{
+  border:1px solid #d9bd8b66;
+  background:#d9bd8b18;
+  color:#f4dfbd;
+  border-radius:8px;
+  padding:4px 8px;
+  font-size:12px;
+}
+
+.feed{
+  flex:1;
+  overflow:auto;
+  padding:15px 13px 22px;
+  scroll-behavior:smooth;
+}
+
+.chapter{
+  text-align:center;
+  max-width:620px;
+  margin:3px auto 22px;
+  padding:18px;
+  border:1px solid #ffffff27;
+  border-radius:17px;
+  background:#0c171da8;
+  backdrop-filter:blur(10px);
+}
+
+.chapter small{
+  color:var(--gold);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+}
+
+.chapter h1{
+  font:34px Georgia;
+  font-weight:400;
+  letter-spacing:.1em;
+  margin:8px;
+}
+
+.chapter p{
+  font:14px/1.6 Georgia;
+  color:#d8dedb;
+  margin:0;
+}
+
+.msg{
+  display:flex;
+  gap:10px;
+  max-width:690px;
+  margin:0 auto 16px;
+  align-items:flex-start;
+}
+
+.avatar{
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+  border-radius:50%;
+  object-fit:cover;
+  background:linear-gradient(145deg,#526c70,#263c45);
+  border:1px solid #d9bd8b99;
+  box-shadow:0 4px 14px #0007;
+}
+
+.avatar.empty{
+  display:grid;
+  place-items:center;
+  color:#f0d9ad;
+  font:22px Georgia;
+}
+
+.body{
+  min-width:0;
+  flex:1;
+}
+
+.name{
+  font-size:12px;
+  color:var(--gold);
+  font-weight:650;
+  margin:2px 0 5px 2px;
+}
+
+.bubble{
+  font-size:14px;
+  line-height:1.58;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  padding:12px 14px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:3px 15px 15px 15px;
+  backdrop-filter:blur(7px);
+}
+
+.narration .bubble{
+  font:14px/1.7 Georgia;
+  background:#1b2526d9;
+  border-color:#d9bd8b55;
+  color:#e5e1d8;
+}
+
+.narration .name{
+  font:10px Georgia;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#c8c9bd;
+}
+
+.player{
+  justify-content:flex-end;
+}
+
+.player .avatar{order:2}
+.player .body{order:1}
+
+.player .name{
+  text-align:right;
+  color:#d8c4a3;
+}
+
+.player .bubble{
+  background:#304c58ed;
+  border-radius:15px 3px 15px 15px;
+}
+
+.composer{
+  padding:10px 12px calc(env(safe-area-inset-bottom) + 11px);
+  background:#0b151bef;
+  border-top:1px solid var(--line);
+  backdrop-filter:blur(15px);
+}
+
+.compose{
+  display:flex;
+  gap:8px;
+  max-width:760px;
+  margin:auto;
+  align-items:flex-end;
+}
+
+textarea{
+  flex:1;
+  min-height:46px;
+  max-height:120px;
+  resize:none;
+  border-radius:15px;
+  padding:12px 14px;
+  background:#ffffff10;
+  border:1px solid #ffffff2b;
+  color:white;
+  font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  outline:none;
+}
+
+textarea::placeholder{color:#aeb9b8}
+
+.send{
+  height:46px;
+  width:48px;
+  border:0;
+  border-radius:14px;
+  background:var(--gold);
+  color:#17232a;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.send:disabled{opacity:.55}
+
+.hint{
+  text-align:center;
+  color:#a8b1b0;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.overlay,.modal{
+  position:fixed;
+  inset:0;
+  z-index:5;
+  display:none;
+}
+
+.overlay.open{
+  display:flex;
+  justify-content:flex-end;
+}
+
+.drawer{
+  width:min(350px,90vw);
+  height:100%;
+  overflow:auto;
+  background:#17262e;
+  padding:calc(env(safe-area-inset-top) + 16px) 15px calc(env(safe-area-inset-bottom) + 16px);
+  border-left:1px solid var(--line);
+}
+
+.drawer h2{
+  font:24px Georgia;
+  margin:12px 0 5px;
+}
+
+.drawer p{
+  font-size:12px;
+  color:#bdc7c5;
+  line-height:1.5;
+}
+
+.action{
+  width:100%;
+  padding:13px;
+  margin:6px 0;
+  border-radius:11px;
+  text-align:left;
+  color:#f4f1e9;
+  background:#ffffff0d;
+  border:1px solid var(--line);
+  font-size:13px;
+}
+
+.danger{
+  color:#efb4a9;
+  border-color:#efb4a933;
+}
+
+.branch{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:7px 0;
+  font-size:12px;
+  background:#ffffff0a;
+  color:white;
+  text-align:left;
+  width:100%;
+}
+
+.branch.active{border-color:var(--gold)}
+
+.branch-title{font-weight:600}
+.branch-subtitle{color:#bdc7c5;font-size:11px}
+
+.modal.open{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:linear-gradient(#08131bb8,#08131be8),url("https://cf.bstatic.com/xdata/images/hotel/max1024x768/783921518.jpg?k=ad68948b61be3387e38672ecc69e8bc4677643ca987ae1063db529c104445acb&o=") center/cover;
+}
+
+.dialog{
+  width:min(420px,100%);
+  background:#14242de8;
+  border:1px solid #d9bd8b66;
+  border-radius:20px;
+  padding:25px 22px;
+  box-shadow:0 20px 60px #0009;
+  backdrop-filter:blur(12px);
+}
+
+.dialog h2{
+  font:24px Georgia;
+  margin:0 0 8px;
+}
+
+.dialog p{
+  font-size:13px;
+  color:#c5cecb;
+  line-height:1.5;
+}
+
+.dialog input{
+  width:100%;
+  padding:13px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#101b21;
+  color:white;
+  margin:7px 0 13px;
+}
+
+.dialog button{
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#ffffff12;
+  color:white;
+}
+
+.dialog .primary{
+  background:var(--gold);
+  color:#17232a;
+  border:0;
+}
+
+.dialog .row-buttons{
+  display:flex;
+  gap:8px;
+}
+
+.dialog .row-buttons button{flex:1}
+
+#busy{
+  display:none;
+  text-align:center;
+  color:#d8c8a7;
+  font-size:12px;
+  padding:5px;
+}
+
+#busy.show{display:block}
+
+@media(min-width:700px){
+  .feed{padding:22px 28px}
+  .bubble{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<div class="scene weather-snow" id="scene"></div>
+
+<div class="app">
+
+  <header>
+    <button class="menu" id="openMenu" type="button" aria-label="Открыть меню">☰</button>
+
+    <div class="brand">
+      <b>Э Д Е Л Ь В Е Й С</b>
+      <small>НОВОГОДНЯЯ SURVIVAL-ИСТОРИЯ</small>
+    </div>
+
+    <div class="stat" id="day">ДЕНЬ 1</div>
+    <div class="stat" id="hunger">ГОЛОД 0%</div>
+  </header>
+
+  <div class="location" id="location">Отель «Эдельвейс»</div>
+
+  <div class="clock-row">
+    <div class="story-clock" id="storyClock">31 декабря · 18:00</div>
+    <button class="clock-edit" id="editClock" type="button">Изменить время</button>
+  </div>
+
+  <main class="feed" id="feed">
+
+    <section class="chapter">
+      <small>НОВОГОДНЯЯ ИСТОРИЯ</small>
+      <h1>Эдельвейс</h1>
+      <p>
+        Иногда самые удивительные события начинаются
+        с обычной поездки. Но эта зима приготовила
+        нечто совершенно особенное.
+      </p>
+    </section>
+
+  </main>
+
+  <div id="busy">Персонажи обдумывают ответ...</div>
+
+  <footer class="composer">
+    <div class="compose">
+      <textarea
+        id="entry"
+        placeholder="Напиши сообщение..."
+        rows="1"
+        maxlength="3000"
+      ></textarea>
+
+      <button class="send" id="send" type="button" aria-label="Отправить">
+        ➤
+      </button>
+    </div>
+
+    <div class="hint">
+      Enter — отправить · Shift + Enter — новая строка
+    </div>
+  </footer>
+
+</div>
+
+<!-- Боковое меню -->
+
+<div class="overlay" id="drawer">
+  <div class="drawer">
+
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <h2>Мои истории</h2>
+      <button class="menu" id="closeMenu" type="button">×</button>
+    </div>
+
+    <p>
+      Здесь можно переключаться между сохранёнными
+      ветками и создавать новые варианты истории.
+    </p>
+
+    <button class="action" id="newBranch" type="button">
+      ＋ Новая ветка
+    </button>
+
+    <div id="branches"></div>
+
+    <hr style="border-color:#ffffff20;margin:18px 0">
+
+    <button class="action" id="renameBranch" type="button">
+      ✎ Переименовать ветку
+    </button>
+
+    <button class="action danger" id="deleteBranch" type="button">
+      Удалить текущую ветку
+    </button>
+
+    <button class="action danger" id="deleteAll" type="button">
+      Удалить все истории
+    </button>
+
+  </div>
+</div>
+
+<!-- Начало истории -->
+
+<div class="modal" id="startModal">
+  <div class="dialog">
+
+    <h2>Добро пожаловать в «Эдельвейс»</h2>
+
+    <p>
+      Перед началом истории представься.
+      Как зовут главную героиню?
+    </p>
+
+    <input
+      id="heroName"
+      type="text"
+      maxlength="40"
+      placeholder="Имя героини"
+      autocomplete="off"
+    >
+
+    <button class="primary" id="startGame" type="button" style="width:100%">
+      Начать историю
+    </button>
+
+  </div>
+</div>
+
+<!-- Изменение времени -->
+
+<div class="modal" id="timeModal">
+  <div class="dialog">
+
+    <h2>Игровое время</h2>
+
+    <p>
+      Установи время, с которого продолжится история.
+    </p>
+
+    <input id="timeDate" type="text" placeholder="Дата: 31 декабря">
+
+    <input id="timeValue" type="time" value="18:00">
+
+    <div class="row-buttons">
+      <button id="cancelTime" type="button">Отмена</button>
+      <button class="primary" id="saveTime" type="button">Сохранить</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* =========================================
+   НАСТРОЙКИ ИГРЫ
+========================================= */
+
+const ENGINE_URL =
+  "https://edelweiss-engine.onrender.com/api/story";
+
+const STORY_ID = "edelweiss";
+
+const STORAGE_KEY = "edelweiss_branches_v2";
+
+const MAX_CONTEXT_MESSAGES = 10;
+
+const DEFAULT_LOCATION = "Отель «Эдельвейс»";
+
+const DEFAULT_TIME = "31 декабря · 18:00";
+
+/* =========================================
+   ЭЛЕМЕНТЫ СТРАНИЦЫ
+========================================= */
+
+const $ = id => document.getElementById(id);
+
+const scene = $("scene");
+const feed = $("feed");
+const entry = $("entry");
+const sendButton = $("send");
+
+const dayElement = $("day");
+const hungerElement = $("hunger");
+const locationElement = $("location");
+const clockElement = $("storyClock");
+
+const drawer = $("drawer");
+const busy = $("busy");
+
+const startModal = $("startModal");
+const timeModal = $("timeModal");
+
+/* =========================================
+   ПЕРСОНАЖИ И ИХ АВАТАРЫ
+========================================= */
+
+const CHARACTERS = {
+  "Михаил": { avatar: "/01_01_Михаил.jpg" },
+  "Алекс": { avatar: "/01_02_Алекс.jpg" },
+  "Эфи": { avatar: "/01_03_Эфи.jpg" },
+  "Клара": { avatar: "/01_04_Клара.jpg" },
+  "Элина": { avatar: "/01_05_Элина.jpg" },
+  "Ника": { avatar: "/02_01_Ника.jpg" },
+  "Нейтон": { avatar: "/02_02_Нейтон.jpg" },
+  "Артур": { avatar: "/02_03_Артур.jpg" },
+  "Элисон": { avatar: "/02_04_Элисон.jpg" },
+  "Теодор": { avatar: "/02_05_Теодор.jpg" },
+  "Стэйси": { avatar: "/03_01_Стэйси.jpg" },
+  "Марк": { avatar: "/03_02_Марк.jpg" },
+  "Анна": { avatar: "/03_03_Анна.jpg" },
+  "Натали": { avatar: "/03_04_Натали.jpg" },
+  "Мишель": { avatar: "/03_05_Мишель.jpg" },
+  "Александр": { avatar: "/01_02_Алекс.jpg" }
+};
+
+const BACKGROUNDS = [
+  { words: ["холл", "лобби"], file: "bg-lobby.jpg" },
+  { words: ["ресепшен", "стойка"], file: "bg-reception.jpg" },
+  { words: ["ресторан"], file: "bg-restaurant.jpg" },
+  { words: ["бар"], file: "bg-bar.jpg" },
+  { words: ["коридор"], file: "bg-corridor.jpg" },
+  { words: ["номер", "комната"], file: "bg-room.jpg" },
+  { words: ["люкс"], file: "bg-suite.jpg" },
+  { words: ["балкон"], file: "bg-balcony.jpg" },
+  { words: ["терраса"], file: "bg-terrace.jpg" },
+  { words: ["бассейн"], file: "bg-pool.jpg" },
+  { words: ["спа"], file: "bg-spa.jpg" },
+  { words: ["парковка"], file: "bg-parking.jpg" },
+  { words: ["лес"], file: "bg-forest.jpg" },
+  { words: ["дорога"], file: "bg-road.jpg" },
+  { words: ["горы"], file: "bg-mountains.jpg" },
+  { words: ["улица", "снаружи"], file: "bg-exterior.jpg" }
+];
+
+/* =========================================
+   СОСТОЯНИЕ ИГРЫ
+========================================= */
+
+let state = null;
+
+let isSending = false;
+
+let sessionId = "";
+
+let heroineName = "";
+
+/* =========================================
+   СОЗДАНИЕ НОВОЙ ВЕТКИ
+========================================= */
+
+function createBranch(name = "Новая история") {
+
+  return {
+    id: crypto.randomUUID(),
+
+    name,
+
+    heroine: "",
+
+    day: 1,
+
+    hunger: 0,
+
+    location: DEFAULT_LOCATION,
+
+    time: DEFAULT_TIME,
+
+    weather: "snow",
+
+    power: true,
+
+    messages: [],
+
+    memory: [],
+
+    createdAt: Date.now(),
+
+    updatedAt: Date.now()
+  };
+
+}
+
+/* =========================================
+   ЗАГРУЗКА СОХРАНЕНИЙ
+========================================= */
+
+function loadState() {
+
+  try {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) {
+
+      const first = createBranch("Первая история");
+
+      return {
+        activeId: first.id,
+        branches: [first]
+      };
+
+    }
+
+    const parsed = JSON.parse(saved);
+
+    if (
+      !parsed ||
+      !Array.isArray(parsed.branches) ||
+      parsed.branches.length === 0
+    ) {
+
+      const first = createBranch("Первая история");
+
+      return {
+        activeId: first.id,
+        branches: [first]
+      };
+
+    }
+
+    if (!parsed.activeId) {
+      parsed.activeId = parsed.branches[0].id;
+    }
+
+    return parsed;
+
+  } catch (error) {
+
+    console.error("Ошибка загрузки сохранений:", error);
+
+    const first = createBranch("Первая история");
+
+    return {
+      activeId: first.id,
+      branches: [first]
+    };
+
+  }
+
+}
+
+/* =========================================
+   АКТИВНАЯ ВЕТКА
+========================================= */
+
+function getActiveBranch() {
+
+  return state.branches.find(
+    branch => branch.id === state.activeId
+  ) || state.branches[0];
+
+}
+
+/* =========================================
+   СОХРАНЕНИЕ
+========================================= */
+
+function saveState() {
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(state)
+    );
+
+  } catch (error) {
+
+    console.error("Не удалось сохранить игру:", error);
+
+  }
+
+}
+
+/* =========================================
+   ОБНОВЛЕНИЕ ИГРОВОГО ИНТЕРФЕЙСА
+========================================= */
+
+function updateInterface() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  heroineName = branch.heroine || "";
+
+  dayElement.textContent =
+    "ДЕНЬ " + (branch.day || 1);
+
+  hungerElement.textContent =
+    "ГОЛОД " + (branch.hunger || 0) + "%";
+
+  locationElement.textContent =
+    branch.location || DEFAULT_LOCATION;
+
+  clockElement.textContent =
+    branch.time || DEFAULT_TIME;
+
+  scene.className =
+    "scene weather-" + (branch.weather || "snow");
+
+  const placeText = String(branch.location || "").toLowerCase();
+  const selectedBackground = BACKGROUNDS.find(item =>
+    item.words.some(word => placeText.includes(word))
+  );
+  scene.style.backgroundImage = selectedBackground
+    ? `linear-gradient(rgba(8, 17, 23, .28), rgba(8, 17, 23, .58)), url("/${selectedBackground.file}")`
+    : "";
+  scene.style.backgroundSize = "cover";
+  scene.style.backgroundPosition = "center";
+
+}
+
+/* =========================================
+   БЕЗОПАСНЫЙ ВЫВОД ТЕКСТА
+========================================= */
+
+function escapeHTML(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+
+  })[char]);
+
+}
+/* =========================================
+   СОЗДАНИЕ СООБЩЕНИЙ
+========================================= */
+
+function renderMessage(message) {
+
+  const type = message.type || "character";
+
+  const isPlayer = type === "player";
+
+  const isNarration = type === "narration";
+
+  const character = message.character || "";
+
+  const text = message.text || "";
+
+  const avatarInfo = CHARACTERS[character];
+
+  const messageElement = document.createElement("div");
+
+  messageElement.className =
+    "msg" +
+    (isPlayer ? " player" : "") +
+    (isNarration ? " narration" : "");
+
+  let avatarHTML = "";
+
+  if (isPlayer) {
+
+    avatarHTML = `
+      <div class="avatar empty">✧</div>
+    `;
+
+  } else if (avatarInfo && avatarInfo.avatar) {
+
+    avatarHTML = `
+      <img
+        class="avatar"
+        src="${escapeHTML(avatarInfo.avatar)}"
+        alt="${escapeHTML(character)}"
+        onerror="this.outerHTML='<div class=&quot;avatar empty&quot;>✧</div>'"
+      >
+    `;
+
+  } else {
+
+    avatarHTML = `
+      <div class="avatar empty">✧</div>
+    `;
+
+  }
+
+  let nameHTML = "";
+
+  if (isNarration) {
+
+    nameHTML = `<div class="name">ПОВЕСТВОВАНИЕ</div>`;
+
+  } else if (isPlayer) {
+
+    nameHTML = `
+      <div class="name">
+        ${escapeHTML(heroineName || "Вы")}
+      </div>
+    `;
+
+  } else {
+
+    nameHTML = `
+      <div class="name">
+        ${escapeHTML(character || "Персонаж")}
+      </div>
+    `;
+
+  }
+
+  messageElement.innerHTML = `
+    ${avatarHTML}
+
+    <div class="body">
+      ${nameHTML}
+
+      <div class="bubble">${escapeHTML(text)}</div>
+    </div>
+  `;
+
+  feed.appendChild(messageElement);
+
+  feed.scrollTop = feed.scrollHeight;
+
+}
+
+/* =========================================
+   ПЕРЕРИСОВКА ИСТОРИИ
+========================================= */
+
+function renderHistory() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  feed.innerHTML = `
+    <section class="chapter">
+      <small>НОВОГОДНЯЯ ИСТОРИЯ</small>
+      <h1>Эдельвейс</h1>
+      <p>
+        Иногда самые удивительные события начинаются
+        с обычной поездки. Но эта зима приготовила
+        нечто совершенно особенное.
+      </p>
+    </section>
+  `;
+
+  (branch.messages || []).forEach(message => {
+
+    renderMessage(message);
+
+  });
+
+  feed.scrollTop = feed.scrollHeight;
+
+}
+
+/* =========================================
+   ДОБАВЛЕНИЕ СООБЩЕНИЯ
+========================================= */
+
+function addMessage(type, text, character = "") {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const message = {
+    type,
+    text: String(text || ""),
+    character,
+    timestamp: Date.now()
+  };
+
+  branch.messages.push(message);
+
+  branch.updatedAt = Date.now();
+
+  saveState();
+
+  renderMessage(message);
+
+}
+
+/* =========================================
+   ДОБАВЛЕНИЕ ПАМЯТИ
+========================================= */
+
+function addMemory(text) {
+
+  const branch = getActiveBranch();
+
+  if (!branch || !text) return;
+
+  if (!Array.isArray(branch.memory)) {
+    branch.memory = [];
+  }
+
+  branch.memory.push({
+    text: String(text),
+    timestamp: Date.now()
+  });
+
+  if (branch.memory.length > 100) {
+    branch.memory = branch.memory.slice(-100);
+  }
+
+  saveState();
+
+}
+
+/* =========================================
+   КОНТЕКСТ ПОСЛЕДНИХ СООБЩЕНИЙ
+========================================= */
+
+function getRecentContext() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return "";
+
+  const messages = (branch.messages || [])
+    .slice(-MAX_CONTEXT_MESSAGES);
+
+  return messages.map(message => {
+
+    if (message.type === "player") {
+
+      return `${branch.heroine || "Героиня"}: ${message.text}`;
+
+    }
+
+    if (message.type === "narration") {
+
+      return `ПОВЕСТВОВАНИЕ: ${message.text}`;
+
+    }
+
+    return `${message.character || "Персонаж"}: ${message.text}`;
+
+  }).join("\n");
+
+}
+
+/* =========================================
+   ПОЛНЫЙ КОНТЕКСТ ИГРЫ
+========================================= */
+
+function buildGameContext(userMessage) {
+
+  const branch = getActiveBranch();
+
+  const recent = getRecentContext();
+
+  const memories = (branch.memory || [])
+    .slice(-20)
+    .map(item => item.text)
+    .join("\n");
+
+  return `
+ТЫ — ИГРОВОЙ ДВИЖОК ИНТЕРАКТИВНОЙ ИСТОРИИ «ЭДЕЛЬВЕЙС».
+
+Твоя задача — продолжать историю последовательно,
+учитывая предыдущие события, характеры персонажей,
+отношения и действия главной героини.
+
+ВАЖНЫЕ ПРАВИЛА:
+
+1. Не управляй действиями главной героини.
+2. Не придумывай за неё реплики, мысли и решения.
+3. Реагируй на действия и слова игрока.
+4. Персонажи должны иметь собственные характеры.
+5. Персонажи помнят важные события и разговоры.
+6. Не повторяй уже произошедшие сцены.
+7. Не перескакивай через большие промежутки времени без причины.
+8. Сохраняй логичную последовательность событий.
+9. Не делай всех персонажей одинаковыми.
+10. Отвечай преимущественно короткими репликами,
+    а не длинными литературными главами.
+
+ВАЖНЫЕ РОЛИ:
+
+Михаил — посетитель отеля.
+Он НЕ является администратором.
+
+Теодор — администратор отеля.
+
+Не меняй эти роли ни при каких обстоятельствах.
+
+ИНФОРМАЦИЯ ОБ ИСТОРИИ:
+
+Главная героиня: ${branch.heroine || "неизвестно"}
+
+День: ${branch.day || 1}
+
+Время: ${branch.time || DEFAULT_TIME}
+
+Место: ${branch.location || DEFAULT_LOCATION}
+
+Голод: ${branch.hunger || 0}%
+
+Погода: ${branch.weather || "snow"}
+
+Электричество: ${branch.power ? "есть" : "нет"}
+
+ПРЕДЫДУЩИЕ СОБЫТИЯ:
+
+${memories || "Особых записей пока нет."}
+
+ПОСЛЕДНИЕ СООБЩЕНИЯ:
+
+${recent || "История только начинается."}
+
+НОВОЕ СООБЩЕНИЕ ГЕРОИНИ:
+
+${userMessage}
+
+ФОРМАТ ОТВЕТА:
+
+Для повествования используй:
+
+ПОВЕСТВОВАНИЕ: текст
+
+Для реплик персонажей используй:
+
+Имя персонажа: текст
+
+Можно чередовать повествование и реплики.
+
+Не добавляй пояснения от себя.
+Не пиши технические комментарии.
+Продолжай сцену естественно.
+`.trim();
+
+}
+
+/* =========================================
+   РАЗБОР ОТВЕТА ИГРОВОГО ДВИЖКА
+========================================= */
+
+function parseAIResponse(rawText) {
+
+  const text = String(rawText || "").trim();
+
+  if (!text) {
+
+    return [{
+      type: "narration",
+      character: "",
+      text: "В этот момент ничего не произошло."
+    }];
+
+  }
+
+  const lines = text.split(/\r?\n/);
+
+  const result = [];
+
+  let currentType = "narration";
+
+  let currentCharacter = "";
+
+  let currentText = [];
+
+  function saveCurrent() {
+
+    const content = currentText.join("\n").trim();
+
+    if (!content) return;
+
+    result.push({
+
+      type: currentType,
+
+      character: currentCharacter,
+
+      text: content
+
+    });
+
+    currentText = [];
+
+  }
+
+  function isKnownCharacter(name) {
+
+    return Object.prototype.hasOwnProperty.call(
+      CHARACTERS,
+      name.trim()
+    );
+
+  }
+
+  for (const originalLine of lines) {
+
+    const line = originalLine.trim();
+
+    if (!line) {
+
+      if (currentText.length) {
+        currentText.push("");
+      }
+
+      continue;
+
+    }
+
+    const narrationMatch = line.match(
+      /^ПОВЕСТВОВАНИЕ\s*:\s*(.*)$/i
+    );
+
+    if (narrationMatch) {
+
+      saveCurrent();
+
+      currentType = "narration";
+
+      currentCharacter = "";
+
+      if (narrationMatch[1]) {
+        currentText.push(narrationMatch[1]);
+      }
+
+      continue;
+
+    }
+
+    if (/^ПОВЕСТВОВАНИЕ$/i.test(line)) {
+
+      saveCurrent();
+
+      currentType = "narration";
+
+      currentCharacter = "";
+
+      continue;
+
+    }
+
+    const characterMatch = line.match(
+      /^([А-ЯЁ][а-яё-]{1,30})\s*:\s*(.*)$/
+    );
+
+    if (
+      characterMatch &&
+      isKnownCharacter(characterMatch[1])
+    ) {
+
+      saveCurrent();
+
+      currentType = "character";
+
+      currentCharacter = characterMatch[1];
+
+      if (characterMatch[2]) {
+        currentText.push(characterMatch[2]);
+      }
+
+      continue;
+
+    }
+
+    currentText.push(originalLine);
+
+  }
+
+  saveCurrent();
+
+  if (!result.length) {
+
+    return [{
+      type: "narration",
+      character: "",
+      text
+    }];
+
+  }
+
+  return result;
+
+}
+
+/* =========================================
+   ОТОБРАЖЕНИЕ ОТВЕТА ИИ
+========================================= */
+
+function displayAIResponse(rawText) {
+
+  const parsed = parseAIResponse(rawText);
+
+  parsed.forEach(item => {
+
+    addMessage(
+      item.type,
+      item.text,
+      item.character
+    );
+
+  });
+
+}
+
+/* =========================================
+   ИЗМЕНЕНИЕ СОСТОЯНИЯ ЗАГРУЗКИ
+========================================= */
+
+function setBusy(value) {
+
+  isSending = Boolean(value);
+
+  busy.classList.toggle("show", isSending);
+
+  sendButton.disabled = isSending;
+
+  entry.disabled = isSending;
+
+  sendButton.textContent = isSending ? "…" : "➤";
+
+}
+
+/* =========================================
+   ПОДГОТОВКА ДАННЫХ ДЛЯ ENGINE
+========================================= */
+
+function createEnginePayload(message) {
+
+  const branch = getActiveBranch();
+
+  const context = buildGameContext(message);
+
+  return {
+
+    storyId: STORY_ID,
+
+    sessionId: branch.id,
+
+    message: context
+
+  };
+
+}
+  /* =========================================
+   ОТПРАВКА СООБЩЕНИЯ В ENGINE
+========================================= */
+
+async function sendToEngine(userMessage) {
+
+  const branch = getActiveBranch();
+
+  if (!branch) {
+    throw new Error("Не найдена активная история.");
+  }
+
+  const payload = createEnginePayload(userMessage);
+
+  const controller = new AbortController();
+
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, 90000);
+
+  try {
+
+    const response = await fetch(ENGINE_URL, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify(payload),
+
+      signal: controller.signal
+
+    });
+
+    let data;
+
+    try {
+
+      data = await response.json();
+
+    } catch {
+
+      throw new Error(
+        "Сервер вернул ответ, который не удалось прочитать."
+      );
+
+    }
+
+    if (!response.ok) {
+
+      throw new Error(
+        data.error ||
+        data.message ||
+        `Ошибка сервера: ${response.status}`
+      );
+
+    }
+
+    if (!data || data.ok === false) {
+
+      throw new Error(
+        data?.error ||
+        data?.message ||
+        "Игровой движок не смог создать ответ."
+      );
+
+    }
+
+    const answer = String(
+      data.text || data.response || ""
+    ).trim();
+
+    if (!answer) {
+
+      throw new Error(
+        "Игровой движок вернул пустой ответ."
+      );
+
+    }
+
+    return data;
+
+  } catch (error) {
+
+    if (error.name === "AbortError") {
+
+      throw new Error(
+        "Сервер отвечает слишком долго. Попробуй ещё раз."
+      );
+
+    }
+
+    throw error;
+
+  } finally {
+
+    clearTimeout(timeout);
+
+  }
+
+}
+
+/* =========================================
+   ОДИН ИГРОВОЙ ХОД
+========================================= */
+
+async function sendMessage() {
+
+  if (isSending) return;
+
+  const userMessage = entry.value.trim();
+
+  if (!userMessage) return;
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  if (!branch.heroine) {
+
+    openStartModal();
+
+    return;
+
+  }
+
+  /* Сохраняем сообщение игрока */
+
+  addMessage(
+    "player",
+    userMessage,
+    ""
+  );
+
+  entry.value = "";
+
+  entry.style.height = "auto";
+
+  /* Обновляем игровое время */
+
+  advanceGameTime(userMessage);
+
+  saveState();
+
+  setBusy(true);
+
+  try {
+
+    const data = await sendToEngine(userMessage);
+
+    /* Выводим ответ */
+
+    displayAIResponse(data.text);
+
+    /* Сохраняем техническую информацию */
+
+    if (data.provider) {
+
+      console.log(
+        "Использован провайдер:",
+        data.provider
+      );
+
+    }
+
+    if (data.memorySaved) {
+
+      console.log(
+        "Игровая память обновлена."
+      );
+
+    }
+
+    if (data.relationships) {
+
+      console.log(
+        "Изменения отношений:",
+        data.relationships
+      );
+
+    }
+
+    /* Сохраняем результат */
+
+    branch.updatedAt = Date.now();
+
+    saveState();
+
+    updateInterface();
+
+  } catch (error) {
+
+    console.error(
+      "Ошибка отправки сообщения:",
+      error
+    );
+
+    addMessage(
+      "narration",
+      "Не удалось получить ответ от игрового движка. " +
+      error.message +
+      " Твоё сообщение сохранено. Попробуй отправить его ещё раз."
+    );
+
+  } finally {
+
+    setBusy(false);
+
+    entry.focus();
+
+  }
+
+}
+
+/* =========================================
+   ИЗМЕНЕНИЕ ИГРОВОГО ВРЕМЕНИ
+========================================= */
+
+function advanceGameTime(message) {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const text = String(message || "").toLowerCase();
+
+  let minutes = 5;
+
+  if (
+    /пошла|пошёл|пошел|направилась|направился|вышла|вышел/.test(text)
+  ) {
+
+    minutes = 10;
+
+  }
+
+  if (
+    /поднялась|поднялся|спустилась|спустился/.test(text)
+  ) {
+
+    minutes = 7;
+
+  }
+
+  if (
+    /долго|ожидала|ожидал|ждала|ждал|разговор/.test(text)
+  ) {
+
+    minutes = 15;
+
+  }
+
+  if (
+    /спать|уснула|уснул|легла|лёг|лег в кровать/.test(text)
+  ) {
+
+    minutes = 60;
+
+  }
+
+  if (
+    /позавтракала|пообедала|поужинала|поел|поела/.test(text)
+  ) {
+
+    minutes = 30;
+
+  }
+
+  const current = parseClock(branch.time);
+
+  if (!current) return;
+
+  current.minutes += minutes;
+
+  while (current.minutes >= 1440) {
+
+    current.minutes -= 1440;
+
+    current.day += 1;
+
+  }
+
+  branch.day = current.day;
+
+  branch.time =
+    `${current.date} · ${formatClock(current.minutes)}`;
+
+}
+
+/* =========================================
+   РАЗБОР ИГРОВОГО ВРЕМЕНИ
+========================================= */
+
+function parseClock(value) {
+
+  const text = String(value || DEFAULT_TIME);
+
+  const match = text.match(
+    /^(.*?)\s*[·|,]\s*(\d{1,2}):(\d{2})$/
+  );
+
+  if (!match) return null;
+
+  const date = match[1].trim();
+
+  const hours = Number(match[2]);
+
+  const minutes = Number(match[3]);
+
+  if (
+    hours < 0 ||
+    hours > 23 ||
+    minutes < 0 ||
+    minutes > 59
+  ) {
+
+    return null;
+
+  }
+
+  return {
+
+    date,
+
+    day: getActiveBranch()?.day || 1,
+
+    minutes: hours * 60 + minutes
+
+  };
+
+}
+
+/* =========================================
+   ФОРМАТИРОВАНИЕ ВРЕМЕНИ
+========================================= */
+
+function formatClock(totalMinutes) {
+
+  const hours = Math.floor(totalMinutes / 60);
+
+  const minutes = totalMinutes % 60;
+
+  return (
+    String(hours).padStart(2, "0") +
+    ":" +
+    String(minutes).padStart(2, "0")
+  );
+
+}
+
+/* =========================================
+   ОКНО ИМЕНИ ГЕРОИНИ
+========================================= */
+
+function openStartModal() {
+
+  startModal.classList.add("open");
+
+  $("heroName").focus();
+
+}
+
+function closeStartModal() {
+
+  startModal.classList.remove("open");
+
+}
+
+/* =========================================
+   НАЧАЛО ИСТОРИИ
+========================================= */
+
+function startGame() {
+
+  const name = $("heroName").value.trim();
+
+  if (!name) {
+
+    $("heroName").focus();
+
+    return;
+
+  }
+
+  if (name.length > 40) {
+
+    alert("Имя слишком длинное.");
+
+    return;
+
+  }
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  branch.heroine = name;
+
+  heroineName = name;
+
+  branch.name = name + " — история";
+
+  branch.updatedAt = Date.now();
+
+  saveState();
+
+  closeStartModal();
+
+  updateInterface();
+
+  renderHistory();
+
+  if (!branch.messages.length) {
+
+    addMessage(
+      "narration",
+      `История начинается. ${name} оказывается в отеле «Эдельвейс». За окнами идёт снег, а впереди — новогодняя ночь.`
+    );
+
+  }
+
+}
+
+/* =========================================
+   ОТКРЫТИЕ ОКНА ВРЕМЕНИ
+========================================= */
+
+function openTimeModal() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const parsed = parseClock(branch.time);
+
+  $("timeDate").value =
+    parsed ? parsed.date : "31 декабря";
+
+  $("timeValue").value =
+    parsed ? formatClock(parsed.minutes) : "18:00";
+
+  timeModal.classList.add("open");
+
+}
+
+/* =========================================
+   ЗАКРЫТИЕ ОКНА ВРЕМЕНИ
+========================================= */
+
+function closeTimeModal() {
+
+  timeModal.classList.remove("open");
+
+}
+
+/* =========================================
+   СОХРАНЕНИЕ НОВОГО ВРЕМЕНИ
+========================================= */
+
+function saveTime() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const date = $("timeDate").value.trim();
+
+  const time = $("timeValue").value;
+
+  if (!date || !time) {
+
+    alert("Укажи дату и время.");
+
+    return;
+
+  }
+
+  const match = time.match(
+    /^(\d{2}):(\d{2})$/
+  );
+
+  if (!match) {
+
+    alert("Неверный формат времени.");
+
+    return;
+
+  }
+
+  branch.time = date + " · " + time;
+
+  branch.updatedAt = Date.now();
+
+  saveState();
+
+  updateInterface();
+
+  closeTimeModal();
+
+}
+
+/* =========================================
+   КОНЕЦ ЧЕТВЁРТОЙ ЧАСТИ
+========================================= */
+      /* =========================================
+   ОТКРЫТИЕ БОКОВОГО МЕНЮ
+========================================= */
+
+function openDrawer() {
+
+  drawer.classList.add("open");
+
+  renderBranches();
+
+}
+
+function closeDrawer() {
+
+  drawer.classList.remove("open");
+
+}
+
+/* =========================================
+   ОТОБРАЖЕНИЕ СПИСКА ВЕТОК
+========================================= */
+
+function renderBranches() {
+
+  const container = $("branches");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  state.branches.forEach(branch => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+
+    button.className =
+      "branch" +
+      (branch.id === state.activeId ? " active" : "");
+
+    const title = document.createElement("span");
+
+    title.className = "branch-title";
+
+    title.textContent =
+      branch.name || "Без названия";
+
+    const subtitle = document.createElement("span");
+
+    subtitle.className = "branch-subtitle";
+
+    subtitle.textContent =
+      `День ${branch.day || 1} · ${(branch.messages || []).length} сообщений`;
+
+    button.appendChild(title);
+
+    button.appendChild(subtitle);
+
+    button.addEventListener("click", () => {
+
+      switchBranch(branch.id);
+
+    });
+
+    container.appendChild(button);
+
+  });
+
+}
+
+/* =========================================
+   ПЕРЕКЛЮЧЕНИЕ ВЕТОК
+========================================= */
+
+function switchBranch(id) {
+
+  const branch = state.branches.find(
+    item => item.id === id
+  );
+
+  if (!branch) return;
+
+  state.activeId = id;
+
+  saveState();
+
+  updateInterface();
+
+  renderHistory();
+
+  closeDrawer();
+
+  if (!branch.heroine) {
+
+    openStartModal();
+
+  }
+
+}
+
+/* =========================================
+   СОЗДАНИЕ НОВОЙ ВЕТКИ
+========================================= */
+
+function createNewBranch() {
+
+  const branch = createBranch(
+    "История " + (state.branches.length + 1)
+  );
+
+  state.branches.push(branch);
+
+  state.activeId = branch.id;
+
+  saveState();
+
+  updateInterface();
+
+  renderHistory();
+
+  renderBranches();
+
+  closeDrawer();
+
+  openStartModal();
+
+}
+
+/* =========================================
+   УДАЛЕНИЕ ТЕКУЩЕЙ ВЕТКИ
+========================================= */
+
+function deleteCurrentBranch() {
+
+  if (state.branches.length <= 1) {
+
+    alert(
+      "Нельзя удалить последнюю историю. Создай другую ветку."
+    );
+
+    return;
+
+  }
+
+  const confirmed = confirm(
+    "Удалить текущую ветку истории?"
+  );
+
+  if (!confirmed) return;
+
+  state.branches = state.branches.filter(
+    branch => branch.id !== state.activeId
+  );
+
+  state.activeId = state.branches[0].id;
+
+  saveState();
+
+  updateInterface();
+
+  renderHistory();
+
+  renderBranches();
+
+}
+
+/* =========================================
+   УДАЛЕНИЕ ВСЕХ ИСТОРИЙ
+========================================= */
+
+function deleteAllBranches() {
+
+  const confirmed = confirm(
+    "Удалить все сохранённые истории? Это действие нельзя отменить."
+  );
+
+  if (!confirmed) return;
+
+  const first = createBranch("Новая история");
+
+  state = {
+
+    activeId: first.id,
+
+    branches: [first]
+
+  };
+
+  saveState();
+
+  updateInterface();
+
+  renderHistory();
+
+  renderBranches();
+
+  closeDrawer();
+
+  openStartModal();
+
+}
+
+/* =========================================
+   ПЕРЕИМЕНОВАНИЕ ВЕТКИ
+========================================= */
+
+function renameCurrentBranch() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const newName = prompt(
+    "Новое название истории:",
+    branch.name || "Моя история"
+  );
+
+  if (newName === null) return;
+
+  const cleanName = newName.trim();
+
+  if (!cleanName) {
+
+    alert("Название не может быть пустым.");
+
+    return;
+
+  }
+
+  branch.name = cleanName;
+
+  branch.updatedAt = Date.now();
+
+  saveState();
+
+  renderBranches();
+
+}
+
+/* =========================================
+   ПЕРЕКЛЮЧЕНИЕ ПОГОДЫ
+========================================= */
+
+function setWeather(weather) {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const allowed = [
+    "snow",
+    "storm",
+    "clear"
+  ];
+
+  if (!allowed.includes(weather)) return;
+
+  branch.weather = weather;
+
+  saveState();
+
+  updateInterface();
+
+}
+
+/* =========================================
+   ИЗМЕНЕНИЕ МЕСТОПОЛОЖЕНИЯ
+========================================= */
+
+function setLocation(location) {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const value = String(location || "").trim();
+
+  if (!value) return;
+
+  branch.location = value;
+
+  saveState();
+
+  updateInterface();
+
+}
+
+/* =========================================
+   ИЗМЕНЕНИЕ УРОВНЯ ГОЛОДА
+========================================= */
+
+function setHunger(value) {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const number = Number(value);
+
+  if (!Number.isFinite(number)) return;
+
+  branch.hunger = Math.max(
+    0,
+    Math.min(100, Math.round(number))
+  );
+
+  saveState();
+
+  updateInterface();
+
+}
+
+/* =========================================
+   ИЗМЕНЕНИЕ ЭЛЕКТРИЧЕСТВА
+========================================= */
+
+function setPower(value) {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  branch.power = Boolean(value);
+
+  saveState();
+
+}
+
+/* =========================================
+   ОЧИСТКА ПОЛЯ ВВОДА
+========================================= */
+
+function clearEntry() {
+
+  entry.value = "";
+
+  entry.style.height = "auto";
+
+}
+
+/* =========================================
+   АВТОМАТИЧЕСКАЯ ВЫСОТА ТЕКСТОВОГО ПОЛЯ
+========================================= */
+
+function resizeEntry() {
+
+  entry.style.height = "auto";
+
+  entry.style.height =
+    Math.min(entry.scrollHeight, 120) + "px";
+
+}
+
+/* =========================================
+   КОНЕЦ ПЯТОЙ ЧАСТИ
+========================================= */
+    /* =========================================
+   ОБРАБОТЧИКИ КНОПОК
+========================================= */
+
+function connectEvents() {
+
+  /* Отправка сообщения */
+
+  sendButton.addEventListener("click", () => {
+
+    sendMessage();
+
+  });
+
+  /* Отправка по Enter */
+
+  entry.addEventListener("keydown", event => {
+
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey &&
+      !event.isComposing
+    ) {
+
+      event.preventDefault();
+
+      sendMessage();
+
+    }
+
+  });
+
+  /* Изменение размера поля */
+
+  entry.addEventListener("input", resizeEntry);
+
+  /* Открытие меню */
+
+  $("openMenu").addEventListener("click", openDrawer);
+
+  /* Закрытие меню */
+
+  $("closeMenu").addEventListener("click", closeDrawer);
+
+  /* Закрытие меню по нажатию на фон */
+
+  drawer.addEventListener("click", event => {
+
+    if (event.target === drawer) {
+
+      closeDrawer();
+
+    }
+
+  });
+
+  /* Новая ветка */
+
+  $("newBranch").addEventListener("click", createNewBranch);
+
+  /* Удаление ветки */
+
+  $("deleteBranch").addEventListener(
+    "click",
+    deleteCurrentBranch
+  );
+
+  /* Удаление всех веток */
+
+  $("deleteAll").addEventListener(
+    "click",
+    deleteAllBranches
+  );
+
+  /* Переименование */
+
+  $("renameBranch").addEventListener(
+    "click",
+    renameCurrentBranch
+  );
+
+  /* Начало игры */
+
+  $("startGame").addEventListener("click", startGame);
+
+  $("heroName").addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+
+      event.preventDefault();
+
+      startGame();
+
+    }
+
+  });
+
+  /* Изменение времени */
+
+  $("editClock").addEventListener(
+    "click",
+    openTimeModal
+  );
+
+  $("cancelTime").addEventListener(
+    "click",
+    closeTimeModal
+  );
+
+  $("saveTime").addEventListener(
+    "click",
+    saveTime
+  );
+
+  /* Закрытие окна времени по фону */
+
+  timeModal.addEventListener("click", event => {
+
+    if (event.target === timeModal) {
+
+      closeTimeModal();
+
+    }
+
+  });
+
+}
+
+/* =========================================
+   ПРОВЕРКА ПОДКЛЮЧЕНИЯ ENGINE
+========================================= */
+
+async function checkEngine() {
+
+  try {
+
+    const healthUrl = ENGINE_URL.replace(
+      /\/api\/story\/?$/,
+      "/api/health"
+    );
+
+    const response = await fetch(healthUrl, {
+      method: "GET"
+    });
+
+    if (!response.ok) {
+
+      console.warn(
+        "Engine пока не отвечает:",
+        response.status
+      );
+
+      return false;
+
+    }
+
+    const data = await response.json();
+
+    console.log(
+      "Edelweiss Engine:",
+      data
+    );
+
+    return Boolean(data.ok);
+
+  } catch (error) {
+
+    console.warn(
+      "Не удалось проверить Engine:",
+      error
+    );
+
+    return false;
+
+  }
+
+}
+
+/* =========================================
+   ПРОВЕРКА ДАННЫХ ВЕТОК
+========================================= */
+
+function repairBranches() {
+
+  if (!state || !Array.isArray(state.branches)) {
+
+    state = loadState();
+
+  }
+
+  state.branches.forEach(branch => {
+
+    if (!Array.isArray(branch.messages)) {
+      branch.messages = [];
+    }
+
+    if (!Array.isArray(branch.memory)) {
+      branch.memory = [];
+    }
+
+    if (!branch.id) {
+      branch.id = crypto.randomUUID();
+    }
+
+    if (!branch.name) {
+      branch.name = "Моя история";
+    }
+
+    if (!branch.day) {
+      branch.day = 1;
+    }
+
+    if (typeof branch.hunger !== "number") {
+      branch.hunger = 0;
+    }
+
+    if (!branch.location) {
+      branch.location = DEFAULT_LOCATION;
+    }
+
+    if (!branch.time) {
+      branch.time = DEFAULT_TIME;
+    }
+
+    if (!branch.weather) {
+      branch.weather = "snow";
+    }
+
+    if (typeof branch.power !== "boolean") {
+      branch.power = true;
+    }
+
+  });
+
+  const activeExists = state.branches.some(
+    branch => branch.id === state.activeId
+  );
+
+  if (!activeExists) {
+
+    state.activeId = state.branches[0].id;
+
+  }
+
+  saveState();
+
+}
+
+/* =========================================
+   ПОДГОТОВКА АКТИВНОЙ ИСТОРИИ
+========================================= */
+
+function prepareActiveBranch() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  heroineName = branch.heroine || "";
+
+  updateInterface();
+
+  renderHistory();
+
+  renderBranches();
+
+  if (!branch.heroine) {
+
+    openStartModal();
+
+  }
+
+}
+
+/* =========================================
+   ОБРАБОТКА ОШИБОК СТРАНИЦЫ
+========================================= */
+
+window.addEventListener("error", event => {
+
+  console.error(
+    "Ошибка страницы:",
+    event.message,
+    event.filename,
+    event.lineno
+  );
+
+});
+
+window.addEventListener(
+  "unhandledrejection",
+  event => {
+
+    console.error(
+      "Необработанная ошибка:",
+      event.reason
+    );
+
+  }
+);
+
+/* =========================================
+   ВОССТАНОВЛЕНИЕ ПРИ ВОЗВРАТЕ НА СТРАНИЦУ
+========================================= */
+
+document.addEventListener(
+  "visibilitychange",
+  () => {
+
+    if (!document.hidden) {
+
+      updateInterface();
+
+    }
+
+  }
+);
+
+/* =========================================
+   КОНЕЦ ШЕСТОЙ ЧАСТИ
+========================================= */
+    /* =========================================
+   ИНИЦИАЛИЗАЦИЯ ИГРЫ
+========================================= */
+
+async function initialize() {
+
+  console.log("Запуск Edelweiss Story...");
+
+  /* Загружаем сохранения */
+
+  state = loadState();
+
+  /* Исправляем возможные ошибки данных */
+
+  repairBranches();
+
+  /* Подготавливаем активную историю */
+
+  prepareActiveBranch();
+
+  /* Подключаем кнопки */
+
+  connectEvents();
+
+  /* Проверяем подключение игрового движка */
+
+  checkEngine();
+
+  console.log("Edelweiss Story готов к работе.");
+
+}
+
+/* =========================================
+   ДОПОЛНИТЕЛЬНЫЕ ФУНКЦИИ ИГРЫ
+========================================= */
+
+/* Получение текущей ветки */
+
+function getCurrentStoryId() {
+
+  const branch = getActiveBranch();
+
+  return branch ? branch.id : null;
+
+}
+
+/* Получение имени героини */
+
+function getHeroineName() {
+
+  const branch = getActiveBranch();
+
+  return branch?.heroine || "";
+
+}
+
+/* Получение текущего дня */
+
+function getCurrentDay() {
+
+  const branch = getActiveBranch();
+
+  return branch?.day || 1;
+
+}
+
+/* Получение текущего времени */
+
+function getCurrentTime() {
+
+  const branch = getActiveBranch();
+
+  return branch?.time || DEFAULT_TIME;
+
+}
+
+/* Получение текущего местоположения */
+
+function getCurrentLocation() {
+
+  const branch = getActiveBranch();
+
+  return branch?.location || DEFAULT_LOCATION;
+
+}
+
+/* =========================================
+   РАБОТА С ПАМЯТЬЮ ИСТОРИИ
+========================================= */
+
+/* Запись важного события */
+
+function rememberEvent(description) {
+
+  const text = String(description || "").trim();
+
+  if (!text) return;
+
+  addMemory(text);
+
+}
+
+/* Получение записей памяти */
+
+function getStoryMemory() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return [];
+
+  return Array.isArray(branch.memory)
+    ? branch.memory
+    : [];
+
+}
+
+/* Очистка памяти текущей ветки */
+
+function clearStoryMemory() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const confirmed = confirm(
+    "Очистить память этой истории?"
+  );
+
+  if (!confirmed) return;
+
+  branch.memory = [];
+
+  saveState();
+
+}
+
+/* =========================================
+   РАБОТА С ИСТОРИЕЙ СООБЩЕНИЙ
+========================================= */
+
+/* Получить количество сообщений */
+
+function getMessageCount() {
+
+  const branch = getActiveBranch();
+
+  return branch?.messages?.length || 0;
+
+}
+
+/* Очистить сообщения текущей ветки */
+
+function clearStoryMessages() {
+
+  const branch = getActiveBranch();
+
+  if (!branch) return;
+
+  const confirmed = confirm(
+    "Удалить все сообщения текущей истории?"
+  );
+
+  if (!confirmed) return;
+
+  branch.messages = [];
+
+  saveState();
+
+  renderHistory();
+
+}
+
+/* =========================================
+   ПОВТОРНОЕ СОХРАНЕНИЕ
+========================================= */
+
+window.addEventListener("beforeunload", () => {
+
+  if (state) {
+
+    saveState();
+
+  }
+
+});
+
+/* =========================================
+   ЗАПУСК
+========================================= */
+
+initialize();
+
+/* =========================================
+   КОНЕЦ СЕДЬМОЙ ЧАСТИ
+========================================= */
+    </script>
+
+</body>
+</html>
+    
