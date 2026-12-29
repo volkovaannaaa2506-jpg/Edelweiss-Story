@@ -12,7 +12,10 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 app.use(express.json({ limit: "5mb" }));
 app.use(express.static(path.join(root, "public")));
 
-// Проверка доступности настроенных провайдеров
+// ======================================================
+// ПРОВЕРКА ПРОВАЙДЕРОВ
+// ======================================================
+
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
@@ -195,7 +198,6 @@ const STORY_RULES = `
 Не добавляй персонажа по имени Элионора.
 
 ЕСТЕСТВЕННОСТЬ ДИАЛОГОВ:
-
 Персонажи должны звучать как настоящие люди, а не ИИ-ассистенты,
 психологи или авторы официальных ответов.
 
@@ -245,6 +247,36 @@ const STORY_RULES = `
 Учитывай расположение, расстояние, присутствие и занятость персонажей.
 Не телепортируй персонажей.
 
+ЗАПРЕТ НА ПОВТОРЕНИЕ РЕПЛИК В ПОВЕСТВОВАНИИ:
+1. Никогда не пересказывай в повествовании содержание реплики персонажа,
+   если смысл уже понятен из его слов.
+2. Не дублируй реплику другими словами или синонимами.
+3. Не описывай повествованием очевидные эмоции, вопросы, сомнения,
+   согласие, отказ или возражения, которые персонаж уже выразил словами.
+4. После реплики повествование должно добавлять только новую информацию:
+   реальные действия, движения, жесты, выражение лица, реакцию другого
+   персонажа или изменение обстановки.
+5. Если после реплики нечего добавить, не создавай блок повествования.
+   Просто продолжай диалог.
+6. Повествование не обязательно должно идти после каждой реплики.
+7. Не заменяй реплику персонажа пересказом её смысла.
+8. Не создавай отдельный абзац только для того, чтобы сообщить,
+   что персонаж сомневается, удивлён, согласен или не согласен,
+   если это уже понятно из его реплики.
+9. Если персонаж совершает новое действие, обязательно можешь описать его,
+   даже если действие происходит после диалога.
+10. Не удаляй самостоятельные действия персонажей ради сокращения повторов.
+
+Пример неправильного повествования:
+Аня: «Я думаю, наверняка там одни вещи для уборки. Зачем?»
+Повествование: «Аня выразила сомнение, что в кладовой находятся
+лишь предметы для уборки».
+
+Пример правильного продолжения:
+Аня: «Я думаю, наверняка там одни вещи для уборки. Зачем?»
+Марк на мгновение задумался, глядя на Аню.
+Или продолжай диалог вообще без повествования.
+
 САМОСТОЯТЕЛЬНОСТЬ:
 Персонажи могут самостоятельно двигаться, брать предметы, осматривать вещи,
 помогать друг другу, замечать детали, начинать разговоры и принимать решения
@@ -289,6 +321,7 @@ memory — объект долговременной памяти.
 
 type сообщения: narration или character.
 Не добавляй сообщения от имени героини.
+В повествовании используй настоящее имя героини.
 `;
 
 // ======================================================
@@ -321,13 +354,14 @@ function cleanMemory(value, previous = emptyMemory()) {
 
     return [
       ...new Set([
-        ...(old || []),
+        ...(Array.isArray(old) ? old : []),
         ...v.filter(x => typeof x === "string")
       ])
     ].slice(-40).map(x => x.slice(0, 700));
   };
 
-  const incoming = value.characters &&
+  const incoming =
+    value.characters &&
     typeof value.characters === "object" &&
     !Array.isArray(value.characters)
       ? value.characters
@@ -400,6 +434,7 @@ function cleanMemory(value, previous = emptyMemory()) {
   };
 }
 
+// Компактная память для передачи моделям.
 function compactMemory(memory) {
   const characters = {};
 
@@ -417,12 +452,15 @@ function compactMemory(memory) {
   return {
     summary: String(memory.summary || "").slice(0, 3000),
     characters,
+
     relationshipsBetweenCharacters:
       String(memory.relationshipsBetweenCharacters || "").slice(0, 1500),
+
     events: (memory.events || []).slice(-12),
     promises: (memory.promises || []).slice(-8),
     secrets: (memory.secrets || []).slice(-8),
     openThreads: (memory.openThreads || []).slice(-10),
+
     currentScene: String(memory.currentScene || "").slice(0, 1000)
   };
 }
@@ -468,7 +506,6 @@ function buildStateText({
 
 ДОЛГОВРЕМЕННАЯ ПАМЯТЬ:
 ${JSON.stringify(promptMemory)}
-
 Обнови память после текущей сцены.
 Не сбрасывай существующие отношения и важные события.
 `;
@@ -490,6 +527,7 @@ ${JSON.stringify(promptMemory)}
 function buildConversation(messages, hero) {
   const contents = [];
 
+  // Используем последние 8 сообщений для ограничения размера запроса.
   for (const m of messages.slice(-8)) {
     const role = m.type === "player" ? "user" : "assistant";
 
@@ -523,76 +561,6 @@ function buildConversation(messages, hero) {
 }
 
 // ======================================================
-// ПРОВЕРКА ПОВТОРОВ РЕПЛИК
-// ======================================================
-
-function normalizeDialogueText(text) {
-  return String(text || "")
-    .toLowerCase()
-    .replace(/ё/g, "е")
-    .replace(/[«»"'`]/g, "")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function areSimilarLines(a, b) {
-  const first = normalizeDialogueText(a);
-  const second = normalizeDialogueText(b);
-
-  if (!first || !second) return false;
-  if (first === second) return true;
-
-  const wordsA = new Set(first.split(" "));
-  const wordsB = new Set(second.split(" "));
-
-  // Короткие фразы не сравниваем по сходству слов:
-  // иначе обычные короткие ответы могут ошибочно удаляться.
-  if (wordsA.size < 5 || wordsB.size < 5) return false;
-
-  const common = [...wordsA].filter(word => wordsB.has(word)).length;
-  const union = new Set([...wordsA, ...wordsB]).size;
-  const similarity = common / union;
-
-  return similarity >= 0.82;
-}
-
-function removeRepeatedCharacterLines(messages, previousMessages = []) {
-  const accepted = [];
-
-  const recentHistory = previousMessages
-    .filter(m => m && m.type === "character")
-    .slice(-12);
-
-  return messages.filter(message => {
-    // Повествование никогда не фильтруем.
-    if (message.type !== "character") return true;
-
-    const name = normalizeDialogueText(message.name);
-    const text = normalizeDialogueText(message.text);
-
-    if (!text) return false;
-
-    const alreadySaid = [...recentHistory, ...accepted].some(old => {
-      return (
-        normalizeDialogueText(old.name) === name &&
-        areSimilarLines(old.text, message.text)
-      );
-    });
-
-    if (alreadySaid) {
-      console.log(
-        `Удалена повторная реплика персонажа: ${message.name}`
-      );
-      return false;
-    }
-
-    accepted.push(message);
-    return true;
-  });
-}
-
-// ======================================================
 // ИЗВЛЕЧЕНИЕ JSON
 // ======================================================
 
@@ -601,7 +569,7 @@ function parseAIJson(raw) {
     throw new Error("ИИ не вернул текстовый ответ.");
   }
 
-  let cleaned = raw.trim()
+  const cleaned = raw.trim()
     .replace(/^```json\s*/i, "")
     .replace(/^```\s*/i, "")
     .replace(/\s*```$/i, "")
@@ -639,7 +607,7 @@ function parseAIJson(raw) {
 // НОРМАЛИЗАЦИЯ ОТВЕТА
 // ======================================================
 
-function normalizeResult(result, state, previousMessages = []) {
+function normalizeResult(result, state) {
   if (!/^\d{2}:\d{2}$/.test(result.time || "")) {
     result.time = state.currentTime;
   }
@@ -672,23 +640,24 @@ function normalizeResult(result, state, previousMessages = []) {
     result.location = "Горный отель · холл";
   }
 
-  const normalizedMessages = result.messages
+  // ВАЖНО:
+  // Не фильтруем повествование.
+  // Не удаляем действия персонажей.
+  // Не удаляем жесты, движения и реакции.
+  // Повторы устраняются правилами генерации, а не удалением сцен.
+
+  result.messages = result.messages
     .filter(message => {
       if (!message || typeof message !== "object") return false;
+
       return !/элионора/i.test(String(message.name || ""));
     })
     .map(message => ({
       type: message.type === "character" ? "character" : "narration",
       name: String(message.name || "Повествование"),
       text: String(message.text || "")
-    }));
-
-  // Убираем только повторные реплики персонажей.
-  // Повествование и действия персонажей сохраняются.
-  result.messages = removeRepeatedCharacterLines(
-    normalizedMessages,
-    previousMessages
-  );
+    }))
+    .filter(message => message.text.trim().length > 0);
 
   result.memory = cleanMemory(result.memory, state.safeMemory);
 
@@ -859,7 +828,6 @@ async function callGroq(contents, stateText) {
     "https://api.groq.com/openai/v1/chat/completions",
     {
       method: "POST",
-
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json"
@@ -881,7 +849,6 @@ async function callGroq(contents, stateText) {
         ],
 
         temperature: 0.8,
-
         max_completion_tokens: 1200,
 
         response_format: {
@@ -981,12 +948,7 @@ app.post("/api/story", async (req, res) => {
       );
 
       const result = await provider.run();
-
-      const normalized = normalizeResult(
-        result,
-        state,
-        messages
-      );
+      const normalized = normalizeResult(result, state);
 
       console.log(
         `${provider.name}: ответ получен успешно.`
