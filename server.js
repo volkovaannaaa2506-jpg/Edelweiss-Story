@@ -29,17 +29,18 @@ app.get("/api/health", (_req, res) => {
 const STORY_RULES = `
 ТЫ — ВЕДУЩИЙ ИНТЕРАКТИВНОЙ РОМАНТИЧЕСКОЙ SURVIVAL-НОВЕЛЛЫ «ЭДЕЛЬВЕЙС».
 
-Пиши только на русском языке. Стиль — кинематографичная психологическая проза,
-живые диалоги, естественные реакции, атмосферные детали и непрерывность событий.
+Пиши только на русском языке.
+Стиль — кинематографичная психологическая проза, живые диалоги,
+естественные реакции, атмосферные детали и непрерывность событий.
 
 ГЛАВНАЯ ГЕРОИНЯ:
-Имя приходит в запросе. Всегда используй введённое игроком имя в повествовании.
-Не заменяй его словами «героиня», «девушка» или «она», когда можно назвать по имени.
+Имя приходит в запросе. Используй введённое игроком имя.
 Игрок управляет героиней.
 Не пиши за неё реплики, мысли, чувства, решения и значимые действия.
 Не решай за игрока, с кем ей сближаться и как поступать.
-Персонажи не знают имя героини, пока она сама не представилась или не узнали его
-естественным образом в сюжете. Повествователь имя знает с самого начала.
+Персонажи не знают имя героини, пока она сама не представилась
+или не узнали его естественным образом.
+Повествователь имя знает с самого начала.
 
 НЕИЗМЕННЫЕ РОЛИ:
 МИХАИЛ (41) — посетитель отеля. Он приехал отдыхать с семьёй.
@@ -49,20 +50,24 @@ const STORY_RULES = `
 Никогда не меняй эти роли.
 
 СЮЖЕТ НА 15 ДНЕЙ:
-Начало — 26 декабря 2026 года. День 15 — 9 января 2027 года.
+Начало — 26 декабря 2026 года.
+День 15 — 9 января 2027 года.
 К концу дня 15 героиня должна физически покинуть опасную зону.
 Если она не выбралась до конца дня 15 — трагическая концовка «Слишком поздно».
 Если героиня уже выбралась, автоматическую смерть не запускай.
 
 ДЕНЬ 1, 26 декабря:
-Приезд героини с Марком в отель. Спокойное знакомство, регистрация,
-Михаил, Анна, Мишель и Теодор. Катастрофу не начинай.
+Приезд героини с Марком в отель.
+Спокойное знакомство, регистрация, Михаил, Анна, Мишель и Теодор.
+Катастрофу не начинай.
 
 ДЕНЬ 2, 27 декабря:
-Отдых, лыжи, ресторан. Знакомство с Алексом, Эфи, Никой, Нейтоном и Стэйси.
+Отдых, лыжи, ресторан.
+Знакомство с Алексом, Эфи, Никой, Нейтоном и Стэйси.
 
 ДЕНЬ 3, 28 декабря:
-Прогулка, техника и персонал отеля. Вводи Артура, Натали и Клару.
+Прогулка, техника и персонал отеля.
+Вводи Артура, Натали и Клару.
 Первые признаки ухудшения погоды, но отдых ещё возможен.
 
 ДЕНЬ 4, 29 декабря:
@@ -86,8 +91,8 @@ const STORY_RULES = `
 Раскрывай мотивы Теодора.
 
 ДЕНЬ 9, 3 января:
-Восстановление старой радиосвязи. Неудачная попытка или пропущенные улики
-могут закрыть лёгкий вариант радиомаршрута.
+Восстановление старой радиосвязи.
+Неудачная попытка или пропущенные улики могут закрыть лёгкий вариант радиомаршрута.
 
 ДЕНЬ 10, 4 января:
 Три пути спасения:
@@ -103,8 +108,9 @@ const STORY_RULES = `
 Последнее подходящее погодное окно. Подготовка маршрута.
 
 ДЕНЬ 13, 7 января:
-Последствия выбора. Маршруты могут закрываться из-за решений, погоды,
-поломок или потери доверия. Не закрывай путь без предварительных причин.
+Последствия выбора.
+Маршруты могут закрываться из-за решений, погоды, поломок или потери доверия.
+Не закрывай путь без предварительных причин.
 
 ДЕНЬ 14, 8 января:
 Последняя ночь. Признания, примирения, подготовка и выбор спутников.
@@ -112,7 +118,8 @@ const STORY_RULES = `
 ДЕНЬ 15, 9 января:
 Финальная попытка спасения и дедлайн.
 
-Не перепрыгивай игровые дни. Первые три дня должны быть спокойными.
+Не перепрыгивай игровые дни.
+Первые три дня должны быть спокойными.
 
 ПУТИ СПАСЕНИЯ:
 Радиомаршрут требует улик или документов, исправной радиостанции,
@@ -127,55 +134,53 @@ const STORY_RULES = `
 Эфи (17) не романтизировать.
 
 МАРК:
-Давний друг героини. Общая история, привычная близость, невысказанные чувства,
-ревность, забота, страх потерять её.
+Давний друг героини. Общая история, привычная близость,
+невысказанные чувства, ревность, забота, страх потерять её.
 
 АЛЕКС:
-Умный, уверенный, с юмором. Лёгкие подколы и интеллектуальный флирт,
+Умный, уверенный, с юмором.
+Лёгкие подколы и интеллектуальный флирт,
 совместные задачи, уязвимость и искренние чувства.
 
 АРТУР:
-Техник отеля, сдержанный и ответственный. Сближение через совместную работу,
-доверие и постепенное раскрытие личной стороны.
+Техник отеля, сдержанный и ответственный.
+Сближение через совместную работу, доверие
+и постепенное раскрытие личной стороны.
 
-СИСТЕМА ОТНОШЕНИЙ — ОБЯЗАТЕЛЬНА:
+СИСТЕМА ОТНОШЕНИЙ:
 У каждого персонажа есть собственное отношение к героине.
 Не делай отношения одинаковыми у всех.
-
-Используй следующие уровни:
-1. «плохие» — неприязнь, враждебность, открытые конфликты.
-2. «нейтрально-плохие» — настороженность, недоверие, раздражение,
-   холодность, сомнения.
-3. «нейтральные» — обычное общение без особой симпатии или неприязни.
-4. «нейтрально-хорошие» — дружелюбие, интерес, зарождающаяся симпатия,
-   готовность помочь.
-5. «хорошие» — доверие, дружба, забота, привязанность и поддержка.
+Уровни:
+1. плохие;
+2. нейтрально-плохие;
+3. нейтральные;
+4. нейтрально-хорошие;
+5. хорошие.
 
 РОМАНТИКА — ОТДЕЛЬНЫЙ ПАРАМЕТР:
 Не считай хорошие отношения автоматически романтическими.
-Романтическое состояние может быть:
-«нет», «зарождается», «взаимная симпатия», «влюблённость»,
-«отношения», «разрыв».
-
+Состояния:
+«нет», «зарождается», «взаимная симпатия»,
+«влюблённость», «отношения», «разрыв».
 Романтика развивается постепенно и только при подходящих обстоятельствах.
-Учитывай взаимность, характер персонажа, поступки героини, доверие,
-предыдущие разговоры и события.
+Учитывай взаимность, характер персонажа, поступки героини,
+доверие, предыдущие разговоры и события.
 Возможны флирт, ревность, признания, поцелуи, объятия и расставания.
 Не навязывай романтику. Персонаж обязан уважать отказ.
 Не делай персонажа влюблённым после одной доброй реплики.
 
 ОТНОШЕНИЯ МЕНЯЮТСЯ ИЗ-ЗА ПОСТУПКОВ:
-Помощь, поддержка, честность, забота и выполнение обещаний могут улучшать
-отношения.
-Предательство, грубость, ложь, эгоизм и нарушение обещаний могут ухудшать их.
-Изменения постепенные. Один поступок не должен автоматически менять
-отношение с плохого на хорошее или наоборот.
+Помощь, поддержка, честность, забота и выполнение обещаний
+могут улучшать отношения.
+Предательство, грубость, ложь, эгоизм и нарушение обещаний
+могут ухудшать их.
+Изменения постепенные.
 Учитывай контекст, характер персонажа и тяжесть поступка.
 
 ОТНОШЕНИЯ МЕЖДУ ПЕРСОНАЖАМИ:
 Персонажи имеют собственные отношения друг с другом.
-Они могут дружить, ссориться, ревновать, конфликтовать, доверять или
-не доверять друг другу.
+Они могут дружить, ссориться, ревновать, конфликтовать,
+доверять или не доверять друг другу.
 Не делай весь мир вращающимся только вокруг героини.
 Сохраняй уже установленные связи и не меняй их без сюжетной причины.
 
@@ -197,7 +202,7 @@ const STORY_RULES = `
 Не добавляй персонажа по имени Элионора.
 
 ПОВЕСТВОВАНИЕ И ДИАЛОГИ:
-В повествовании показывай, кто на кого посмотрел, кто кому что сказал,
+Показывай, кто на кого посмотрел, кто кому что сказал,
 куда повернулся, кто стоял рядом и кто слышал разговор.
 У реплик должен быть понятный адресат.
 Персонажи могут разговаривать друг с другом без участия героини.
@@ -213,8 +218,8 @@ const STORY_RULES = `
 ВРЕМЯ И СОСТОЯНИЕ:
 Формат времени HH:MM, 24 часа.
 Не возвращай время назад и не делай резких скачков.
-Учитывай голод, холод, усталость, болезни, травмы, погоду, электричество,
-запасы, локацию и последствия действий.
+Учитывай голод, холод, усталость, болезни, травмы, погоду,
+электричество, запасы, локацию и последствия действий.
 
 ДОЛГОВРЕМЕННАЯ ПАМЯТЬ:
 В запросе приходит память текущей ветки.
@@ -228,6 +233,12 @@ const STORY_RULES = `
 Обновляй только при наличии сюжетной причины.
 Сохраняй отношения отдельно для каждого персонажа.
 Не выдумывай события, которых не было.
+
+ТЕЛЕФОН И ПЕРЕПИСКИ:
+Если в сюжете героиня использует телефон, учитывай доступность связи,
+заряд батареи и обстоятельства.
+Не придумывай переписки, которых не было.
+Сообщения персонажей должны соответствовать событиям и отношениям.
 
 ФОРМАТ ОТВЕТА:
 Верни только корректный JSON без Markdown и пояснений.
@@ -275,16 +286,20 @@ function cleanMemory(value, previous = emptyMemory()) {
       .map(x => x.slice(0, 700));
   };
 
-  const characters = value.characters &&
+  const incoming = value.characters &&
     typeof value.characters === "object" &&
     !Array.isArray(value.characters)
       ? value.characters
-      : previous.characters || {};
+      : {};
 
+  const oldCharacters = previous.characters || {};
+  const characters = { ...oldCharacters, ...incoming };
   const safeCharacters = {};
 
   for (const [name, data] of Object.entries(characters).slice(0, 40)) {
     if (!data || typeof data !== "object") continue;
+
+    const old = oldCharacters[name] || {};
 
     const levels = [
       "плохие",
@@ -306,29 +321,38 @@ function cleanMemory(value, previous = emptyMemory()) {
     safeCharacters[name.slice(0, 60)] = {
       relationship: levels.includes(data.relationship)
         ? data.relationship
-        : previous.characters?.[name]?.relationship || "нейтральные",
+        : old.relationship || "нейтральные",
 
       romance: romanceLevels.includes(data.romance)
         ? data.romance
-        : previous.characters?.[name]?.romance || "нет",
+        : old.romance || "нет",
 
-      trust: Math.max(0, Math.min(100, Number(data.trust) || 0)),
-      knowsHeroName: Boolean(data.knowsHeroName),
-      location: limitText(data.location, 200),
-      notes: limitText(data.notes, 1500)
+      trust: data.trust === undefined
+        ? Number(old.trust) || 0
+        : Math.max(0, Math.min(100, Number(data.trust) || 0)),
+
+      knowsHeroName: data.knowsHeroName === undefined
+        ? Boolean(old.knowsHeroName)
+        : Boolean(data.knowsHeroName),
+
+      location: limitText(data.location, 200) || old.location || "",
+      notes: limitText(data.notes, 1500) || old.notes || ""
     };
   }
 
   return {
     summary: limitText(value.summary, 12000) || previous.summary || "",
     characters: safeCharacters,
+
     relationshipsBetweenCharacters:
       limitText(value.relationshipsBetweenCharacters, 7000) ||
       previous.relationshipsBetweenCharacters || "",
+
     events: cleanList(value.events, previous.events),
     promises: cleanList(value.promises, previous.promises),
     secrets: cleanList(value.secrets, previous.secrets),
     openThreads: cleanList(value.openThreads, previous.openThreads),
+
     currentScene: limitText(value.currentScene, 3000) ||
       previous.currentScene || ""
   };
@@ -345,13 +369,43 @@ function buildStateText({
   memory
 }) {
   const currentDay = Math.max(1, Math.min(15, Number(day) || 1));
-  const currentTime = /^\d{2}:\d{2}$/.test(time || "") ? time : "09:00";
+
+  const currentTime = /^\d{2}:\d{2}$/.test(time || "")
+    ? time
+    : "09:00";
+
   const currentWeather = ["snow", "storm", "clear"].includes(weather)
     ? weather
     : "snow";
-  const currentPower = power === "off" ? "off" : "on";
 
+  const currentPower = power === "off" ? "off" : "on";
   const safeMemory = cleanMemory(memory);
+
+  // Для запроса используем сокращённую память.
+  // Полная память при этом сохраняется и возвращается клиенту.
+  const promptCharacters = Object.fromEntries(
+    Object.entries(safeMemory.characters)
+      .slice(0, 25)
+      .map(([name, data]) => [
+        name,
+        {
+          ...data,
+          notes: String(data.notes || "").slice(0, 400)
+        }
+      ])
+  );
+
+  const promptMemory = {
+    summary: safeMemory.summary.slice(-3500),
+    characters: promptCharacters,
+    relationshipsBetweenCharacters:
+      safeMemory.relationshipsBetweenCharacters.slice(-1500),
+    events: safeMemory.events.slice(-12),
+    promises: safeMemory.promises.slice(-10),
+    secrets: safeMemory.secrets.slice(-10),
+    openThreads: safeMemory.openThreads.slice(-10),
+    currentScene: safeMemory.currentScene.slice(-1000)
+  };
 
   const stateText = `
 ТЕКУЩЕЕ СОСТОЯНИЕ ИГРЫ:
@@ -364,10 +418,11 @@ function buildStateText({
 Электричество: ${currentPower === "off" ? "отключено" : "есть"}.
 
 ДОЛГОВРЕМЕННАЯ ПАМЯТЬ ЭТОЙ ИГРОВОЙ ВЕТКИ:
-${JSON.stringify(safeMemory)}
+${JSON.stringify(promptMemory)}
 
 Обнови память после текущей сцены.
 Не сбрасывай существующие отношения.
+Не выдумывай прошлые события.
 `;
 
   return {
@@ -383,7 +438,9 @@ ${JSON.stringify(safeMemory)}
 function buildConversation(messages, hero) {
   const contents = [];
 
-  for (const m of messages.slice(-60)) {
+  // Не отправляем модели всю историю.
+  // Долговременная память передаётся отдельно.
+  for (const m of messages.slice(-8)) {
     const role = m.type === "player" ? "user" : "assistant";
 
     const label = m.type === "player"
@@ -393,7 +450,8 @@ function buildConversation(messages, hero) {
           (m.type === "narration" ? "Повествование" : "Персонаж")
         );
 
-    const messageText = `${label}: ${String(m.text || "").slice(0, 5000)}`;
+    const messageText =
+      `${label}: ${String(m.text || "").slice(0, 700)}`;
 
     const last = contents[contents.length - 1];
 
@@ -429,10 +487,22 @@ function parseAIJson(raw) {
   const end = cleaned.lastIndexOf("}");
 
   if (start === -1 || end === -1 || end <= start) {
-    throw new Error("ИИ вернул ответ без JSON.");
+    throw new Error(
+      "ИИ вернул ответ без JSON. Начало ответа: " +
+      cleaned.slice(0, 300)
+    );
   }
 
-  const result = JSON.parse(cleaned.slice(start, end + 1));
+  let result;
+
+  try {
+    result = JSON.parse(cleaned.slice(start, end + 1));
+  } catch {
+    throw new Error(
+      "ИИ вернул некорректный JSON. " +
+      cleaned.slice(0, 300)
+    );
+  }
 
   if (!result || !Array.isArray(result.messages)) {
     throw new Error("ИИ вернул ответ в неверном формате.");
@@ -479,6 +549,7 @@ function normalizeResult(result, state) {
       if (!message || typeof message !== "object") return false;
       return !/элионора/i.test(String(message.name || ""));
     })
+    .slice(0, 4)
     .map(message => ({
       type: message.type === "character" ? "character" : "narration",
       name: String(message.name || "Повествование"),
@@ -502,7 +573,9 @@ function getErrorMessage(data, fallback) {
 async function callGemini(contents, stateText) {
   const apiKey = process.env.GEMINI_API_KEY;
 
-  if (!apiKey) throw new Error("GEMINI_API_KEY не настроен.");
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY не настроен.");
+  }
 
   const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
@@ -515,13 +588,16 @@ async function callGemini(contents, stateText) {
         systemInstruction: {
           parts: [{ text: STORY_RULES + "\n\n" + stateText }]
         },
+
         contents: contents.map(item => ({
           role: item.role === "assistant" ? "model" : "user",
           parts: [{ text: item.content }]
         })),
+
         generationConfig: {
           responseMimeType: "application/json",
-          temperature: 0.9
+          temperature: 0.9,
+          maxOutputTokens: 1800
         }
       })
     }
@@ -549,7 +625,9 @@ async function callCloudflare(contents, stateText) {
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
 
   if (!token || !accountId) {
-    throw new Error("Cloudflare не настроен: отсутствует токен или Account ID.");
+    throw new Error(
+      "Cloudflare не настроен: отсутствует токен или Account ID."
+    );
   }
 
   const model =
@@ -562,10 +640,12 @@ async function callCloudflare(contents, stateText) {
 
   const response = await fetch(url, {
     method: "POST",
+
     headers: {
       "Authorization": `Bearer ${token}`,
       "Content-Type": "application/json"
     },
+
     body: JSON.stringify({
       messages: [
         {
@@ -574,7 +654,8 @@ async function callCloudflare(contents, stateText) {
         },
         ...contents
       ],
-      max_tokens: 3500,
+
+      max_tokens: 1800,
       temperature: 0.9
     })
   });
@@ -589,10 +670,23 @@ async function callCloudflare(contents, stateText) {
     );
   }
 
+  const result = data.result || {};
+
   const raw =
-    data.result?.response ||
-    data.result?.text ||
-    data.response;
+    result.response ||
+    result.text ||
+    result.output_text ||
+    result.content ||
+    result.choices?.[0]?.message?.content ||
+    data.response ||
+    data.output_text;
+
+  if (typeof raw !== "string") {
+    throw new Error(
+      "Cloudflare: не удалось получить текст ответа. " +
+      JSON.stringify(result).slice(0, 1000)
+    );
+  }
 
   return parseAIJson(raw);
 }
@@ -600,7 +694,9 @@ async function callCloudflare(contents, stateText) {
 async function callGroq(contents, stateText) {
   const apiKey = process.env.GROQ_API_KEY;
 
-  if (!apiKey) throw new Error("GROQ_API_KEY не настроен.");
+  if (!apiKey) {
+    throw new Error("GROQ_API_KEY не настроен.");
+  }
 
   const model =
     process.env.GROQ_MODEL ||
@@ -610,12 +706,15 @@ async function callGroq(contents, stateText) {
     "https://api.groq.com/openai/v1/chat/completions",
     {
       method: "POST",
+
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json"
       },
+
       body: JSON.stringify({
         model,
+
         messages: [
           {
             role: "system",
@@ -623,9 +722,16 @@ async function callGroq(contents, stateText) {
           },
           ...contents
         ],
+
         temperature: 0.9,
-        max_completion_tokens: 3500,
-        response_format: { type: "json_object" }
+
+        // Уменьшаем максимальную длину ответа,
+        // чтобы снизить вероятность ошибки TPM.
+        max_completion_tokens: 1200,
+
+        response_format: {
+          type: "json_object"
+        }
       })
     }
   );
@@ -657,7 +763,9 @@ app.post("/api/story", async (req, res) => {
   } = req.body || {};
 
   if (!Array.isArray(messages) || messages.length === 0) {
-    return res.status(400).json({ error: "История пока пуста." });
+    return res.status(400).json({
+      error: "История пока пуста."
+    });
   }
 
   const state = buildStateText({
@@ -679,6 +787,7 @@ app.post("/api/story", async (req, res) => {
       enabled: Boolean(process.env.GEMINI_API_KEY),
       run: () => callGemini(contents, state.stateText)
     },
+
     {
       name: "Cloudflare",
       enabled: Boolean(
@@ -687,6 +796,7 @@ app.post("/api/story", async (req, res) => {
       ),
       run: () => callCloudflare(contents, state.stateText)
     },
+
     {
       name: "Groq",
       enabled: Boolean(process.env.GROQ_API_KEY),
@@ -698,7 +808,9 @@ app.post("/api/story", async (req, res) => {
 
   for (const provider of providers) {
     if (!provider.enabled) {
-      console.log(`${provider.name}: пропущен — ключ не настроен.`);
+      console.log(
+        `${provider.name}: пропущен — ключ не настроен.`
+      );
       continue;
     }
 
@@ -708,16 +820,23 @@ app.post("/api/story", async (req, res) => {
       const result = await provider.run();
       const normalized = normalizeResult(result, state);
 
-      console.log(`${provider.name}: ответ получен успешно.`);
+      console.log(
+        `${provider.name}: ответ получен успешно.`
+      );
 
       return res.json({
         ...normalized,
         aiProvider: provider.name
       });
+
     } catch (err) {
       const message = err.message || "неизвестная ошибка";
 
-      console.error(`${provider.name} API error:`, message);
+      console.error(
+        `${provider.name} API error:`,
+        message
+      );
+
       errors.push(`${provider.name}: ${message}`);
     }
   }
