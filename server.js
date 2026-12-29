@@ -41,10 +41,9 @@ const STORY_RULES = `
 или не узнали его естественным образом в сюжете.
 
 НЕИЗМЕННЫЕ РОЛИ:
-МИХАИЛ (41) — посетитель отеля. Он приехал отдыхать с семьёй.
+МИХАИЛ (41) — посетитель отеля, приехал отдыхать с семьёй.
 Он НЕ сотрудник, НЕ администратор, НЕ управляющий и НЕ владелец.
 ТЕОДОР (46) — администратор отеля.
-Именно он отвечает за административные вопросы.
 Никогда не меняй эти роли.
 
 СЮЖЕТ НА 15 ДНЕЙ:
@@ -139,35 +138,22 @@ const STORY_RULES = `
 
 СИСТЕМА ОТНОШЕНИЙ:
 У каждого персонажа есть собственное отношение к героине.
-Используй уровни:
-«плохие», «нейтрально-плохие», «нейтральные»,
+Уровни: «плохие», «нейтрально-плохие», «нейтральные»,
 «нейтрально-хорошие», «хорошие».
-Не делай отношения одинаковыми у всех.
+Изменения постепенные и зависят от поступков, характера и обстоятельств.
 
 РОМАНТИКА — ОТДЕЛЬНЫЙ ПАРАМЕТР:
-Не считай хорошие отношения автоматически романтическими.
 Состояния: «нет», «зарождается», «взаимная симпатия»,
 «влюблённость», «отношения», «разрыв».
-Романтика развивается постепенно и только при подходящих обстоятельствах.
-Учитывай взаимность, характер персонажа, поступки героини, доверие,
-предыдущие разговоры и события.
-Не навязывай романтику. Персонаж обязан уважать отказ.
-Не делай персонажа влюблённым после одной доброй реплики.
-
-ОТНОШЕНИЯ МЕНЯЮТСЯ ИЗ-ЗА ПОСТУПКОВ:
-Помощь, поддержка, честность, забота и выполнение обещаний могут улучшать
-отношения.
-Предательство, грубость, ложь, эгоизм и нарушение обещаний могут ухудшать их.
-Изменения постепенные. Один поступок не должен автоматически менять
-отношение с плохого на хорошее или наоборот.
-Учитывай контекст, характер персонажа и тяжесть поступка.
+Хорошие отношения не означают автоматически романтические.
+Не навязывай романтику. Учитывай взаимность и уважай отказ.
 
 ОТНОШЕНИЯ МЕЖДУ ПЕРСОНАЖАМИ:
 Персонажи имеют собственные отношения друг с другом.
 Они могут дружить, ссориться, ревновать, конфликтовать, доверять или
 не доверять друг другу.
 Не делай весь мир вращающимся только вокруг героини.
-Сохраняй уже установленные связи и не меняй их без сюжетной причины.
+Сохраняй установленные связи.
 
 ПЕРСОНАЖИ:
 Ника (37): адвокат, справедливая, умеет вести переговоры.
@@ -197,27 +183,22 @@ const STORY_RULES = `
 Учитывай расположение, расстояние, присутствие и занятость персонажей.
 Не телепортируй персонажей. Перемещения описывай.
 
-ВАЖНО: ПЕРСОНАЖИ АВТОНОМНЫ:
+АВТОНОМНОСТЬ ПЕРСОНАЖЕЙ:
 Персонажи могут самостоятельно двигаться, брать предметы, осматривать вещи,
-открывать сумки, проверять запасы, помогать друг другу и совершать другие
-логичные действия в повествовании.
+открывать сумки, проверять запасы, помогать друг другу и совершать
+другие логичные действия.
 Не ограничивай самостоятельные действия персонажей.
-Не требуй, чтобы игрок отдельно разрешал персонажу каждое действие.
-Не удаляй и не сокращай повествование только потому, что персонаж
-самостоятельно что-то делает.
-Не запрещай повествователю описывать инициативу Марка и других персонажей.
+Не требуй, чтобы игрок отдельно разрешал каждое действие.
+Марк и другие персонажи могут проявлять инициативу.
+Не удаляй такие действия из повествования.
 
-ЗАПРЕТ НА ПОВТОРЫ РЕПЛИК:
+ЗАПРЕТ НА ПОВТОРЫ:
 Не повторяй уже произнесённые персонажем реплики.
-Не пересказывай предыдущую реплику персонажа другими словами,
-если в ней нет новой информации или развития разговора.
-Особенно внимательно следи за собственными последними репликами Марка.
-Если Марк уже сообщил, что запасы пригодятся при отключении электричества,
-не заставляй его снова сообщать то же самое.
-Каждая новая реплика должна продвигать разговор: добавлять новую мысль,
-реакцию, вопрос, решение или важную деталь.
+Не пересказывай предыдущую реплику другими словами без новой информации.
+Каждая новая реплика должна добавлять новую мысль, вопрос, реакцию,
+решение или важную деталь.
 Не повторяй реплику игрока от имени персонажа.
-Не повторяй одну и ту же информацию в повествовании и следующей реплике.
+Не дублируй одну и ту же информацию одновременно в повествовании и диалоге.
 Повествование при этом не ограничивай: оно может описывать новые действия,
 движения и реакции персонажей.
 
@@ -232,14 +213,13 @@ const STORY_RULES = `
 
 ДОЛГОВРЕМЕННАЯ ПАМЯТЬ:
 В запросе приходит память текущей ветки.
-Считай её главным источником уже установленных фактов.
+Считай её главным источником установленных фактов.
 Не забывай знакомства, настоящее имя, кто его знает, отношения,
 романтические состояния, обещания, конфликты, секреты, важные события,
 травмы, местоположения и незакрытые сюжетные линии.
 Не стирай старые факты без причины.
 После каждого хода возвращай обновлённую память.
-Если старое значение отношений уже есть, не сбрасывай его.
-Обновляй только при наличии сюжетной причины.
+Не сбрасывай старые отношения.
 Сохраняй отношения отдельно для каждого персонажа.
 Не выдумывай события, которых не было.
 
@@ -278,33 +258,33 @@ function cleanMemory(value, previous = emptyMemory()) {
     return previous;
   }
 
-  const limitText = (v, max = 5000) =>
+  const limitText = (v, max = 3000) =>
     typeof v === "string" ? v.slice(0, max) : "";
 
   const cleanList = (v, old = []) => {
     if (!Array.isArray(v)) return old;
     return v
       .filter(x => typeof x === "string")
-      .slice(-40)
-      .map(x => x.slice(0, 700));
+      .slice(-25)
+      .map(x => x.slice(0, 500));
   };
 
-  const incomingCharacters =
+  const oldCharacters = previous.characters || {};
+  const newCharacters =
     value.characters &&
     typeof value.characters === "object" &&
     !Array.isArray(value.characters)
       ? value.characters
       : {};
 
-  const oldCharacters = previous.characters || {};
-  const safeCharacters = {};
-
   const allCharacters = {
     ...oldCharacters,
-    ...incomingCharacters
+    ...newCharacters
   };
 
-  for (const [name, data] of Object.entries(allCharacters).slice(0, 40)) {
+  const safeCharacters = {};
+
+  for (const [name, data] of Object.entries(allCharacters).slice(0, 30)) {
     if (!data || typeof data !== "object") continue;
 
     const old = oldCharacters[name] || {};
@@ -344,22 +324,22 @@ function cleanMemory(value, previous = emptyMemory()) {
           ? Boolean(old.knowsHeroName)
           : Boolean(data.knowsHeroName),
       location: limitText(data.location ?? old.location, 200),
-      notes: limitText(data.notes ?? old.notes, 1500)
+      notes: limitText(data.notes ?? old.notes, 1000)
     };
   }
 
   return {
-    summary: limitText(value.summary, 12000) || previous.summary || "",
+    summary: limitText(value.summary, 5000) || previous.summary || "",
     characters: safeCharacters,
     relationshipsBetweenCharacters:
-      limitText(value.relationshipsBetweenCharacters, 7000) ||
+      limitText(value.relationshipsBetweenCharacters, 2500) ||
       previous.relationshipsBetweenCharacters || "",
     events: cleanList(value.events, previous.events),
     promises: cleanList(value.promises, previous.promises),
     secrets: cleanList(value.secrets, previous.secrets),
     openThreads: cleanList(value.openThreads, previous.openThreads),
     currentScene:
-      limitText(value.currentScene, 3000) ||
+      limitText(value.currentScene, 1500) ||
       previous.currentScene || ""
   };
 }
@@ -376,28 +356,29 @@ function buildStateText({
 }) {
   const currentDay = Math.max(1, Math.min(15, Number(day) || 1));
   const currentTime = /^\d{2}:\d{2}$/.test(time || "") ? time : "09:00";
+
   const currentWeather = ["snow", "storm", "clear"].includes(weather)
     ? weather
     : "snow";
-  const currentPower = power === "off" ? "off" : "on";
 
+  const currentPower = power === "off" ? "off" : "on";
   const safeMemory = cleanMemory(memory);
 
   const stateText = `
-ТЕКУЩЕЕ СОСТОЯНИЕ ИГРЫ:
+ТЕКУЩЕЕ СОСТОЯНИЕ:
 Имя героини: ${String(hero || "Героиня").slice(0, 40)}
 Игровой день: ${currentDay} из 15.
-Точное время: ${currentTime}.
+Время: ${currentTime}.
 Голод: ${Math.max(0, Math.min(100, Number(hunger) || 0))}/100.
-Локация: ${String(location || "Горный отель · холл").slice(0, 150)}.
+Локация: ${String(location || "Горный отель · холл").slice(0, 120)}.
 Погода: ${currentWeather}.
-Электричество: ${currentPower === "off" ? "отключено" : "есть"}.
+Электричество: ${currentPower}.
 
-ДОЛГОВРЕМЕННАЯ ПАМЯТЬ ЭТОЙ ИГРОВОЙ ВЕТКИ:
+ПАМЯТЬ ТЕКУЩЕЙ ВЕТКИ:
 ${JSON.stringify(safeMemory)}
 
-Обнови память после текущей сцены.
-Не сбрасывай существующие отношения.
+Сохраняй старые факты и отношения.
+Обновляй память только с учётом произошедших событий.
 `;
 
   return {
@@ -410,10 +391,11 @@ ${JSON.stringify(safeMemory)}
   };
 }
 
+// Ограничиваем контекст, чтобы не превышать лимиты токенов.
 function buildConversation(messages, hero) {
   const contents = [];
 
-  for (const m of messages.slice(-24)) {
+  for (const m of messages.slice(-12)) {
     const role = m.type === "player" ? "user" : "assistant";
 
     const label = m.type === "player"
@@ -424,7 +406,7 @@ function buildConversation(messages, hero) {
         );
 
     const messageText =
-      `${label}: ${String(m.text || "").slice(0, 3000)}`;
+      `${label}: ${String(m.text || "").slice(0, 1000)}`;
 
     const last = contents[contents.length - 1];
 
@@ -445,8 +427,6 @@ function buildConversation(messages, hero) {
   return contents;
 }
 
-// Сравнение реплик одного и того же персонажа.
-// Повествование эта проверка не затрагивает.
 function normalizeText(text) {
   return String(text || "")
     .toLowerCase()
@@ -464,47 +444,78 @@ function getWords(text) {
   );
 }
 
+// Проверяем только реплики персонажей.
+// Повествование никогда не удаляем этой функцией.
 function isRepeatedCharacterLine(message, history) {
   if (message.type !== "character") return false;
 
-  const currentName = normalizeText(message.name);
-  const currentText = normalizeText(message.text);
+  const name = normalizeText(message.name);
+  const text = normalizeText(message.text);
 
-  if (!currentName || currentText.length < 20) return false;
+  if (!name || text.length < 25) return false;
 
-  const currentWords = getWords(currentText);
-
-  if (currentWords.size < 5) return false;
+  const words = getWords(text);
+  if (words.size < 6) return false;
 
   return history
     .filter(old =>
       old &&
       old.type === "character" &&
-      normalizeText(old.name) === currentName
+      normalizeText(old.name) === name
     )
-    .slice(-12)
+    .slice(-10)
     .some(old => {
       const oldText = normalizeText(old.text);
 
-      if (!oldText || oldText.length < 20) return false;
-
-      if (oldText === currentText) return true;
+      if (!oldText || oldText.length < 25) return false;
+      if (oldText === text) return true;
 
       const oldWords = getWords(oldText);
-
-      if (oldWords.size < 5) return false;
+      if (oldWords.size < 6) return false;
 
       let common = 0;
 
-      for (const word of currentWords) {
+      for (const word of words) {
         if (oldWords.has(word)) common++;
       }
 
       const similarity =
-        common / Math.max(currentWords.size, oldWords.size);
+        common / Math.max(words.size, oldWords.size);
 
-      return similarity >= 0.72;
+      return similarity >= 0.78;
     });
+}
+
+function extractText(data) {
+  if (typeof data === "string") return data;
+
+  if (!data || typeof data !== "object") return "";
+
+  const candidates = [
+    data.result?.response,
+    data.result?.output_text,
+    data.result?.text,
+    data.result?.generated_text,
+    data.response,
+    data.output_text,
+    data.choices?.[0]?.message?.content,
+    data.result?.choices?.[0]?.message?.content
+  ];
+
+  for (const item of candidates) {
+    if (typeof item === "string" && item.trim()) return item;
+  }
+
+  if (Array.isArray(data.result)) {
+    const text = data.result
+      .map(item => item?.text || item?.content || "")
+      .filter(Boolean)
+      .join("\n");
+
+    if (text) return text;
+  }
+
+  return "";
 }
 
 function parseAIJson(raw) {
@@ -525,10 +536,16 @@ function parseAIJson(raw) {
     throw new Error("ИИ вернул ответ без JSON.");
   }
 
-  const result = JSON.parse(cleaned.slice(start, end + 1));
+  let result;
+
+  try {
+    result = JSON.parse(cleaned.slice(start, end + 1));
+  } catch {
+    throw new Error("ИИ вернул некорректный JSON.");
+  }
 
   if (!result || !Array.isArray(result.messages)) {
-    throw new Error("ИИ вернул ответ в неверном формате.");
+    throw new Error("В ответе ИИ отсутствует массив messages.");
   }
 
   return result;
@@ -579,8 +596,8 @@ function normalizeResult(result, state) {
     }))
     .filter(message => message.text.trim().length > 0);
 
-  // Удаляем только повторные реплики персонажей.
-  // Повествование с действиями персонажей сохраняется.
+  // Не фильтруем повествование.
+  // Проверяем только повторные реплики персонажей.
   const history = state.history || [];
 
   result.messages = result.messages.filter(message => {
@@ -589,9 +606,7 @@ function normalizeResult(result, state) {
     const repeated = isRepeatedCharacterLine(message, history);
 
     if (repeated) {
-      console.log(
-        `Удалена повторная реплика персонажа: ${message.name}`
-      );
+      console.log(`Повторная реплика удалена: ${message.name}`);
     }
 
     return !repeated;
@@ -599,7 +614,7 @@ function normalizeResult(result, state) {
 
   if (result.messages.length === 0) {
     throw new Error(
-      "ИИ повторил предыдущие реплики. Запрос будет передан следующему ИИ."
+      "ИИ повторил предыдущие реплики или не вернул новых сообщений."
     );
   }
 
@@ -641,7 +656,7 @@ async function callGemini(contents, stateText) {
         generationConfig: {
           responseMimeType: "application/json",
           temperature: 0.8,
-          maxOutputTokens: 2500
+          maxOutputTokens: 1800
         }
       })
     }
@@ -669,9 +684,7 @@ async function callCloudflare(contents, stateText) {
   const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
 
   if (!token || !accountId) {
-    throw new Error(
-      "Cloudflare не настроен: отсутствует токен или Account ID."
-    );
+    throw new Error("Cloudflare не настроен: отсутствует токен или Account ID.");
   }
 
   const model =
@@ -692,11 +705,15 @@ async function callCloudflare(contents, stateText) {
       messages: [
         {
           role: "system",
-          content: STORY_RULES + "\n\n" + stateText
+          content:
+            STORY_RULES +
+            "\n\n" +
+            stateText +
+            "\n\nВерни только JSON. Не добавляй Markdown."
         },
         ...contents
       ],
-      max_tokens: 2500,
+      max_tokens: 1400,
       temperature: 0.8
     })
   });
@@ -711,12 +728,15 @@ async function callCloudflare(contents, stateText) {
     );
   }
 
-  const raw =
-    data.result?.response ||
-    data.result?.output_text ||
-    data.result?.text ||
-    data.result?.choices?.[0]?.message?.content ||
-    data.response;
+  const raw = extractText(data);
+
+  if (!raw) {
+    console.error(
+      "Cloudflare вернул неизвестный формат:",
+      JSON.stringify(data).slice(0, 1200)
+    );
+    throw new Error("Cloudflare вернул ответ в неизвестном формате.");
+  }
 
   return parseAIJson(raw);
 }
@@ -742,12 +762,16 @@ async function callGroq(contents, stateText) {
         messages: [
           {
             role: "system",
-            content: STORY_RULES + "\n\n" + stateText
+            content:
+              STORY_RULES +
+              "\n\n" +
+              stateText +
+              "\n\nВерни только корректный JSON."
           },
           ...contents
         ],
         temperature: 0.8,
-        max_completion_tokens: 2500,
+        max_completion_tokens: 1200,
         response_format: { type: "json_object" }
       })
     }
@@ -796,24 +820,24 @@ app.post("/api/story", async (req, res) => {
     memory
   });
 
-  // История нужна для проверки повторов.
-  state.history = messages.slice(-24);
+  state.history = messages.slice(-12);
 
   const contents = buildConversation(messages, hero);
 
-  const recentCharacterLines = messages
-    .filter(m => m.type === "character")
-    .slice(-12)
-    .map(m => `${m.name}: ${m.text}`)
+  const recentLines = messages
+    .filter(message => message.type === "character")
+    .slice(-8)
+    .map(message =>
+      `${String(message.name || "Персонаж")}: ${String(message.text || "").slice(0, 300)}`
+    )
     .join("\n");
 
   const extraInstructions = `
 ПОСЛЕДНИЕ РЕПЛИКИ ПЕРСОНАЖЕЙ:
-${recentCharacterLines || "Пока нет."}
+${recentLines || "Пока нет."}
 
 Не повторяй эти реплики и не пересказывай их другими словами.
-Особенно следи за тем, чтобы каждый персонаж продолжал разговор,
-а не заново сообщал уже известную информацию.
+Каждая новая реплика должна продвигать разговор.
 Самостоятельные действия персонажей в повествовании сохраняй.
 `;
 
@@ -844,9 +868,7 @@ ${recentCharacterLines || "Пока нет."}
 
   for (const provider of providers) {
     if (!provider.enabled) {
-      console.log(
-        `${provider.name}: пропущен — ключ не настроен.`
-      );
+      console.log(`${provider.name}: ключ не настроен, пропускаю.`);
       continue;
     }
 
@@ -856,9 +878,7 @@ ${recentCharacterLines || "Пока нет."}
       const result = await provider.run();
       const normalized = normalizeResult(result, state);
 
-      console.log(
-        `${provider.name}: ответ получен успешно.`
-      );
+      console.log(`${provider.name}: ответ получен успешно.`);
 
       return res.json({
         ...normalized,
@@ -867,11 +887,7 @@ ${recentCharacterLines || "Пока нет."}
     } catch (err) {
       const message = err.message || "неизвестная ошибка";
 
-      console.error(
-        `${provider.name} API error:`,
-        message
-      );
-
+      console.error(`${provider.name} API error:`, message);
       errors.push(`${provider.name}: ${message}`);
     }
   }
