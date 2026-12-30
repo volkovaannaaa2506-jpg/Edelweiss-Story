@@ -1919,13 +1919,29 @@ function advanceGameTime(message) {
 
   current.minutes += minutes;
 
-  while (current.minutes >= 1440) {
+  const storyDates = [
+  "26 декабря",
+  "27 декабря",
+  "28 декабря",
+  "29 декабря",
+  "30 декабря",
+  "31 декабря",
+  "1 января",
+  "2 января",
+  "3 января",
+  "4 января"
+];
 
-    current.minutes -= 1440;
+while (current.minutes >= 1440) {
+  current.minutes -= 1440;
+  current.day += 1;
 
-    current.day += 1;
+  const dateIndex = current.day - 1;
 
+  if (storyDates[dateIndex]) {
+    current.date = storyDates[dateIndex];
   }
+}
 
   branch.day = current.day;
 
