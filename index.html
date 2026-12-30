@@ -1489,9 +1489,9 @@ function parseAIResponse(rawText) {
   function isKnownCharacter(name) {
 
     return Object.prototype.hasOwnProperty.call(
-      CHARACTERS,
-      name.trim()
-    );
+  CHARACTERS,
+  name.trim()
+) || name.trim() === "Элионора";
 
   }
 
