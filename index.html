@@ -887,9 +887,7 @@ function updateInterface() {
     "scene weather-" + (branch.weather || "snow");
 
   const placeText = String(branch.location || "").toLowerCase();
-  const selectedBackground = BACKGROUNDS.find(item =>
-    item.words.some(word => placeText.includes(word))
-  );
+  const selectedBackground = BACKGROUNDS.find(item => item.words.some(word => placeText.includes(word))) || BACKGROUNDS[0];
   scene.style.backgroundImage = selectedBackground
     ? `linear-gradient(rgba(8, 17, 23, .28), rgba(8, 17, 23, .58)), url("/${selectedBackground.file}")`
     : "";
